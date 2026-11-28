@@ -1,11 +1,12 @@
 import { storage } from "./storage";
 
-export type Locale = "es-ES" | "es-419" | "en";
+export type Locale = "es-ES" | "es-419" | "en" | "ja";
 
 export const localeLabels: Record<Locale, string> = {
   "es-ES": "Español",
   "es-419": "Español latino",
   en: "English",
+  ja: "日本語",
 };
 
 export const defaultLocale: Locale = "es-ES";

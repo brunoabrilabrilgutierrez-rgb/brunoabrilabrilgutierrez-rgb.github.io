@@ -4,10 +4,19 @@ import { useProgress } from "../hooks/useProgress";
 import { storage } from "../lib/storage";
 import { localeLabels, type Locale } from "../lib/i18n";
 import { useLocale } from "../hooks/useLocale";
+import { useSeriesEdition } from "../hooks/useSeriesEdition";
 
 export function AjustesPage() {
   const { theme, setTheme } = useTheme();
   const { locale, setLocale } = useLocale();
+  const { edition, setEdition } = useSeriesEdition();
+  const changeLocale = (nextLocale: Locale) => {
+    setLocale(nextLocale);
+    if (nextLocale === "ja") setEdition("oriental");
+    if (nextLocale !== "ja" && edition !== "occidental") {
+      setEdition("occidental");
+    }
+  };
   const [progress, setProgress] = useProgress();
   const [message, setMessage] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
@@ -56,7 +65,7 @@ export function AjustesPage() {
             Idioma de la aplicación
             <select
               value={locale}
-              onChange={(event) => setLocale(event.target.value as Locale)}
+              onChange={(event) => changeLocale(event.target.value as Locale)}
               className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 dark:border-slate-700 dark:bg-slate-950"
             >
               {Object.entries(localeLabels).map(([value, label]) => (
@@ -151,6 +160,27 @@ export function AjustesPage() {
               className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 dark:border-slate-700 dark:bg-slate-950"
             />
           </label>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="font-black">Edición de la serie</h2>
+          <label className="mt-3 block text-sm">
+            Región de emisión
+            <select
+              value={edition}
+              onChange={(event) =>
+                setEdition(event.target.value as typeof edition)
+              }
+              className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 dark:border-slate-700 dark:bg-slate-950"
+            >
+              <option value="occidental">Occidente</option>
+              <option value="oriental">Oriente / Japón</option>
+            </select>
+          </label>
+          <p className="mt-2 text-xs text-slate-500">
+            En Occidente se muestra la temporada 1 con 52 episodios. En Oriente
+            se muestra con 82 episodios.
+          </p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">

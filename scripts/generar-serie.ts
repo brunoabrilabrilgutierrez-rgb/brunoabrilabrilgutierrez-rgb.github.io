@@ -17,7 +17,7 @@ const seasons: SeasonDefinition[] = [
     region: "Kanto",
     anoInicio: 1997,
     anoFin: 1999,
-    numeroEpisodios: 80,
+    numeroEpisodios: 82,
     pendiente: true,
   },
   {

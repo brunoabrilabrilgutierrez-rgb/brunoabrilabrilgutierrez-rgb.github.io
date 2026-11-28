@@ -71,6 +71,11 @@
 - Importar títulos reales de episodios por `titulo_es`, `titulo_latino` y `titulo_en`.
 - Verificar los títulos de películas y especiales en los tres idiomas.
 
+## Edición regional
+
+- Confirmar el reparto occidental de temporadas posteriores, no solo el de la temporada 1.
+- Importar títulos reales de los 82 episodios japoneses y los 52 episodios occidentales.
+
 ## Películas
 
 - Confirmar las duraciones de las 25 películas marcadas.

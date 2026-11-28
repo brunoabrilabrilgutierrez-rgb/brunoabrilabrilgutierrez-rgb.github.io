@@ -2,11 +2,13 @@ import { NavLink } from "react-router-dom";
 import serie from "../data/serie.json";
 import type { CatalogoSerie } from "../data/serie";
 import { useProgress } from "../hooks/useProgress";
-import { getSeasonProgress } from "../lib/progreso";
+import { useSeriesEdition } from "../hooks/useSeriesEdition";
+import { getEditionEpisodes } from "../lib/episodeEdition";
 
 export function CronologiaPage() {
   const catalogo = serie as CatalogoSerie;
   const [progress] = useProgress();
+  const { edition } = useSeriesEdition();
   const moviesAfterSeason = (seasonNumber: number) =>
     catalogo.peliculas.filter(
       (movie) => movie.temporadaDespues === seasonNumber,
@@ -17,10 +19,18 @@ export function CronologiaPage() {
       <h1 className="text-3xl font-black">Cronología del anime</h1>
       <div className="mt-6 space-y-3">
         {catalogo.temporadas.map((season) => {
-          const seen = season.episodios.filter(
+          const visibleEpisodes = getEditionEpisodes(
+            season.numero,
+            season.episodios,
+            edition,
+          );
+          const seen = visibleEpisodes.filter(
             (episode) => progress.episodes[episode.id]?.seenAt,
           ).length;
-          const percentage = getSeasonProgress(season, progress);
+          const percentage =
+            visibleEpisodes.length === 0
+              ? 0
+              : Math.round((seen / visibleEpisodes.length) * 100);
           return (
             <div key={season.id}>
               <NavLink
@@ -35,7 +45,7 @@ export function CronologiaPage() {
                     <h2 className="mt-1 font-black">{season.nombre}</h2>
                     <p className="mt-1 text-sm text-slate-500">
                       {season.anoInicio}–{season.anoFin} · {seen}/
-                      {season.episodios.length} episodios
+                      {visibleEpisodes.length} episodios
                     </p>
                   </div>
                   <span className="text-sm font-black">{percentage}%</span>

@@ -4,6 +4,7 @@ import { useAchievements } from "../hooks/useAchievements";
 import { usePwaInstall } from "../hooks/usePwaInstall";
 import { localeLabels, type Locale } from "../lib/i18n";
 import { useLocale } from "../hooks/useLocale";
+import { useSeriesEdition } from "../hooks/useSeriesEdition";
 
 const navItems = [
   { to: "/", label: "Inicio", short: "Inicio" },
@@ -26,6 +27,14 @@ export function Layout() {
   const { newlyUnlocked, clearNewlyUnlocked } = useAchievements();
   const { canInstall, install } = usePwaInstall();
   const { locale, setLocale } = useLocale();
+  const { edition, setEdition } = useSeriesEdition();
+  const changeLocale = (nextLocale: Locale) => {
+    setLocale(nextLocale);
+    if (nextLocale === "ja") setEdition("oriental");
+    if (nextLocale !== "ja" && edition !== "occidental") {
+      setEdition("occidental");
+    }
+  };
 
   return (
     <div className="min-h-svh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -35,7 +44,7 @@ export function Layout() {
       <select
         id="idioma-movil"
         value={locale}
-        onChange={(event) => setLocale(event.target.value as Locale)}
+        onChange={(event) => changeLocale(event.target.value as Locale)}
         className="fixed right-3 top-3 z-50 min-h-10 rounded-xl border border-slate-200 bg-white px-2 text-xs font-bold shadow md:hidden dark:border-slate-700 dark:bg-slate-900"
       >
         {Object.entries(localeLabels).map(([value, label]) => (
@@ -99,7 +108,7 @@ export function Layout() {
           <select
             id="idioma"
             value={locale}
-            onChange={(event) => setLocale(event.target.value as Locale)}
+            onChange={(event) => changeLocale(event.target.value as Locale)}
             className="ml-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
           >
             {Object.entries(localeLabels).map(([value, label]) => (

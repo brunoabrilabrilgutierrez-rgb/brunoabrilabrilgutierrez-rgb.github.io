@@ -213,7 +213,7 @@ export const achievements: AchievementDefinition[] = [
     title: "Maestro Pokémon",
     condition: "Completar todos los episodios",
     titleReward: "Maestro Pokémon",
-    target: 1384,
+    target: 1386,
     getValue: (catalog, progress) => getSeenEpisodeCount(catalog, progress),
   },
 ];
