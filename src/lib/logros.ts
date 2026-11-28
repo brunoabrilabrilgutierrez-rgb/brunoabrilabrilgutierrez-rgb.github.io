@@ -117,7 +117,7 @@ export const achievements: AchievementDefinition[] = [
     id: "peliculas",
     title: "Cine Pokémon",
     condition: "Ver todas las películas",
-    target: 23,
+    target: 25,
     getValue: (_catalog, progress) => Object.keys(progress.movies).length,
   },
   {

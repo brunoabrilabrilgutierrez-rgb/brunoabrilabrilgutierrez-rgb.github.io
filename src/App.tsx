@@ -20,6 +20,7 @@ import { PerfilCompartidoPage } from "./pages/PerfilCompartidoPage";
 import { AyudaPage } from "./pages/AyudaPage";
 import { LegalPage } from "./pages/LegalPage";
 import { ApoyaPage } from "./pages/ApoyaPage";
+import { PeliculasPage } from "./pages/PeliculasPage";
 
 function NotFound() {
   return (
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="progreso" element={<ProgresoPage />} />
         <Route path="cronologia" element={<CronologiaPage />} />
         <Route path="cronologia/:temporadaId" element={<TemporadaPage />} />
+        <Route path="peliculas" element={<PeliculasPage />} />
         <Route path="pokedex" element={<PokedexPage />} />
         <Route path="pokedex/:id" element={<PokemonDetailPage />} />
         <Route path="regiones" element={<RegionesPage />} />

@@ -71,6 +71,11 @@
 - Importar títulos reales de episodios por `titulo_es`, `titulo_latino` y `titulo_en`.
 - Verificar los títulos de películas y especiales en los tres idiomas.
 
+## Películas
+
+- Confirmar las duraciones de las 25 películas marcadas.
+- Revisar posiciones exactas de visionado para las versiones de Victini.
+
 ## Pulido visual
 
 - Revisar espaciados y contraste en todas las pantallas con navegadores móviles reales.

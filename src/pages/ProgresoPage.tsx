@@ -268,7 +268,8 @@ export function ProgresoPage() {
             >
               {progress.movies[movie.id] ? "✓ " : ""}
               {movie.titulo}
-              {movie.pendiente && " · dato pendiente de revisar"}
+              {(movie.pendiente || movie.duracionPendiente) &&
+                " · dato pendiente de revisar"}
             </button>
           ))}
           {catalogo.especiales.map((special) => (
