@@ -48,7 +48,7 @@ export function Layout() {
             to="/"
             className="text-xl font-black tracking-tight text-rose-600 dark:text-rose-400"
           >
-            ChronoTrack
+            Chorno Tracker
           </NavLink>
           <nav
             aria-label="Navegación principal"

@@ -3,10 +3,10 @@ import { supportUrl } from "../config/support";
 export function ApoyaPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-10 text-center sm:px-6">
-      <h1 className="text-3xl font-black">Apoya ChronoTrack</h1>
+      <h1 className="text-3xl font-black">Apoya Chorno Tracker</h1>
       <p className="mt-4 text-slate-600 dark:text-slate-300">
-        ChronoTrack seguirá siendo gratuito y local. Si se configura un enlace
-        de apoyo, podrás usarlo aquí.
+        Chorno Tracker seguirá siendo gratuito y local. Si se configura un
+        enlace de apoyo, podrás usarlo aquí.
       </p>
       {supportUrl ? (
         <a

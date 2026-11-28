@@ -8,9 +8,9 @@ export function LegalPage() {
             Proyecto de fans
           </h2>
           <p className="mt-2">
-            ChronoTrack es un proyecto independiente de fans. No está afiliado,
-            respaldado ni patrocinado por Nintendo, The Pokémon Company ni Game
-            Freak.
+            Chorno Tracker es un proyecto independiente de fans. No está
+            afiliado, respaldado ni patrocinado por Nintendo, The Pokémon
+            Company ni Game Freak.
           </p>
         </section>
         <section>

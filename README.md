@@ -1,6 +1,6 @@
-# ChronoTrack
+# Chorno Tracker
 
-ChronoTrack es un centro de mando Pokémon en español, centrado en el progreso de la serie de anime.
+Chorno Tracker es un centro de mando Pokémon en español, centrado en el progreso de la serie de anime.
 
 ## Desarrollo local
 
@@ -70,7 +70,7 @@ temporada,numero,titulo,titulo_es,titulo_latino,titulo_en,duracion
 - `titulo_es`: español de España.
 - `titulo_latino`: español latino.
 - `titulo_en`: inglés.
-- Si falta un título localizado, ChronoTrack conserva el título base y muestra «dato pendiente de revisar» cuando corresponda.
+- Si falta un título localizado, Chorno Tracker conserva el título base y muestra «dato pendiente de revisar» cuando corresponda.
 
 Ejecuta:
 
