@@ -1,0 +1,290 @@
+[
+  {
+    "id": "kanto",
+    "name": "Kanto",
+    "games": [
+      "Pokémon Rojo",
+      "Pokémon Azul",
+      "Pokémon Verde",
+      "Pokémon Let's Go"
+    ],
+    "gyms": [
+      "Brock",
+      "Misty",
+      "Teniente Surge",
+      "Erika",
+      "Koga",
+      "Sabrina",
+      "Blaine",
+      "Giovanni"
+    ],
+    "eliteFour": ["Lorelei", "Bruno", "Agatha", "Lance"],
+    "champion": "Campeón Azul",
+    "characters": [
+      { "id": "ash", "name": "Ash", "role": "Protagonista", "pending": false },
+      { "id": "misty", "name": "Misty", "role": "Compañera", "pending": false },
+      { "id": "brock", "name": "Brock", "role": "Compañero", "pending": false },
+      { "id": "gary", "name": "Gary", "role": "Rival", "pending": false }
+    ],
+    "seasonIds": [1, 2, 3, 4, 5],
+    "color": "#ef4444",
+    "pending": false
+  },
+  {
+    "id": "johto",
+    "name": "Johto",
+    "games": ["Pokémon Oro", "Pokémon Plata", "Pokémon Cristal"],
+    "gyms": [
+      "Fausto",
+      "Bugsy",
+      "Whitney",
+      "Morti",
+      "Koga",
+      "Kenta",
+      "Fuego",
+      "Saturnino"
+    ],
+    "eliteFour": ["Will", "Koga", "Bruno", "Karen"],
+    "champion": "Lance",
+    "characters": [
+      { "id": "ash", "name": "Ash", "role": "Protagonista", "pending": false },
+      { "id": "misty", "name": "Misty", "role": "Compañera", "pending": false },
+      { "id": "brock", "name": "Brock", "role": "Compañero", "pending": false }
+    ],
+    "seasonIds": [3, 4, 5],
+    "color": "#eab308",
+    "pending": false
+  },
+  {
+    "id": "hoenn",
+    "name": "Hoenn",
+    "games": ["Pokémon Rubí", "Pokémon Zafiro", "Pokémon Esmeralda"],
+    "gyms": [
+      "Petra",
+      "Planta",
+      "Candela",
+      "Erico",
+      "Vito",
+      "Norman",
+      "Dona",
+      "Adamanto"
+    ],
+    "eliteFour": ["Sídney", "Fátima", "Philippe", "Draco"],
+    "champion": "Máximo",
+    "characters": [
+      { "id": "may", "name": "May", "role": "Compañera", "pending": false },
+      { "id": "max", "name": "Max", "role": "Compañero", "pending": false },
+      { "id": "brock", "name": "Brock", "role": "Compañero", "pending": false }
+    ],
+    "seasonIds": [6, 7, 8, 9],
+    "color": "#14b8a6",
+    "pending": false
+  },
+  {
+    "id": "sinnoh",
+    "name": "Sinnoh",
+    "games": [
+      "Pokémon Diamante",
+      "Pokémon Perla",
+      "Pokémon Platino",
+      "Leyendas Pokémon: Arceus"
+    ],
+    "gyms": [
+      "Gardenia",
+      "Roque",
+      "Brega",
+      "Cris",
+      "Candice",
+      "Maylene",
+      "Héctor",
+      "Fausto"
+    ],
+    "eliteFour": ["Aarón", "Bertha", "Fausto", "Luciano"],
+    "champion": "Cintia",
+    "characters": [
+      { "id": "dawn", "name": "Dawn", "role": "Compañera", "pending": false },
+      {
+        "id": "cynthia",
+        "name": "Cintia",
+        "role": "Campeona",
+        "pending": false
+      },
+      { "id": "paul", "name": "Paul", "role": "Rival", "pending": false }
+    ],
+    "seasonIds": [10, 11, 12, 13],
+    "color": "#64748b",
+    "pending": false
+  },
+  {
+    "id": "teselia",
+    "name": "Teselia",
+    "games": [
+      "Pokémon Negro",
+      "Pokémon Blanco",
+      "Pokémon Negro 2",
+      "Pokémon Blanco 2"
+    ],
+    "gyms": [
+      "Cintia",
+      "Tila",
+      "Camus",
+      "Yakón",
+      "Astra",
+      "Lilia",
+      "Gerania",
+      "Junco"
+    ],
+    "eliteFour": ["Antón", "Grado", "Catleya", "Aza"],
+    "champion": "Campeón Negro",
+    "characters": [
+      { "id": "iris", "name": "Iris", "role": "Compañera", "pending": false },
+      { "id": "cilan", "name": "Cilan", "role": "Compañero", "pending": false }
+    ],
+    "seasonIds": [14, 15, 16],
+    "color": "#06b6d4",
+    "pending": true
+  },
+  {
+    "id": "kalos",
+    "name": "Kalos",
+    "games": ["Pokémon X", "Pokémon Y", "Leyendas Pokémon: Z-A"],
+    "gyms": [
+      "Viola",
+      "Zumi",
+      "Corelia",
+      "Amaro",
+      "Valeria",
+      "Lem",
+      "Tieso",
+      "Élite"
+    ],
+    "eliteFour": ["Malta", "Ribel", "Drácena", "Narciso"],
+    "champion": "Diantha",
+    "characters": [
+      {
+        "id": "serena",
+        "name": "Serena",
+        "role": "Compañera",
+        "pending": false
+      },
+      {
+        "id": "clemont",
+        "name": "Clemont",
+        "role": "Compañero",
+        "pending": false
+      },
+      {
+        "id": "bonnie",
+        "name": "Bonnie",
+        "role": "Compañera",
+        "pending": false
+      }
+    ],
+    "seasonIds": [17, 18, 19],
+    "color": "#a855f7",
+    "pending": false
+  },
+  {
+    "id": "alola",
+    "name": "Alola",
+    "games": [
+      "Pokémon Sol",
+      "Pokémon Luna",
+      "Pokémon Ultrasol",
+      "Pokémon Ultraluna"
+    ],
+    "gyms": [],
+    "eliteFour": ["Kahili", "Dracónido", "Hala", "Olivia"],
+    "champion": "Profesor Kukui",
+    "characters": [
+      {
+        "id": "lillie",
+        "name": "Lillie",
+        "role": "Compañera",
+        "pending": false
+      },
+      {
+        "id": "mallow",
+        "name": "Mallow",
+        "role": "Compañera",
+        "pending": false
+      },
+      { "id": "kiawe", "name": "Kiawe", "role": "Compañero", "pending": false },
+      { "id": "lana", "name": "Lana", "role": "Compañera", "pending": false },
+      {
+        "id": "sophocles",
+        "name": "Sophocles",
+        "role": "Compañero",
+        "pending": false
+      }
+    ],
+    "seasonIds": [20, 21, 22],
+    "color": "#f97316",
+    "pending": false
+  },
+  {
+    "id": "galar",
+    "name": "Galar",
+    "games": ["Pokémon Espada", "Pokémon Escudo"],
+    "gyms": [
+      "Morti",
+      "Mel",
+      "Sally",
+      "Nerio",
+      "Allister",
+      "Bea",
+      "Rayo",
+      "Judith"
+    ],
+    "eliteFour": [],
+    "champion": "Leon",
+    "characters": [
+      { "id": "goh", "name": "Goh", "role": "Compañero", "pending": false },
+      { "id": "leon", "name": "Leon", "role": "Campeón", "pending": false }
+    ],
+    "seasonIds": [23, 24, 25],
+    "color": "#ec4899",
+    "pending": false
+  },
+  {
+    "id": "paldea",
+    "name": "Paldea",
+    "games": ["Pokémon Escarlata", "Pokémon Púrpura"],
+    "gyms": [
+      "Katy",
+      "Brassius",
+      "Iono",
+      "Jabini",
+      "Tilos",
+      "Grusha",
+      "Saguaro",
+      "Raifort"
+    ],
+    "eliteFour": ["Poppy", "Coronada", "Ernst", "Aro"],
+    "champion": "Geeta",
+    "characters": [
+      {
+        "id": "liko",
+        "name": "Liko",
+        "role": "Protagonista",
+        "pending": false
+      },
+      { "id": "roy", "name": "Roy", "role": "Protagonista", "pending": false }
+    ],
+    "seasonIds": [26, 27, 28, 29],
+    "color": "#dc2626",
+    "pending": true
+  },
+  {
+    "id": "hisui",
+    "name": "Hisui",
+    "games": ["Leyendas Pokémon: Arceus"],
+    "gyms": [],
+    "eliteFour": [],
+    "champion": "Sin campeón regional",
+    "characters": [],
+    "seasonIds": [],
+    "color": "#78716c",
+    "pending": true
+  }
+]

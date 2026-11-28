@@ -12,7 +12,8 @@
     "test": "vitest run",
     "preview": "vite preview",
     "serie:generar": "tsx scripts/generar-serie.ts",
-    "serie:importar": "tsx scripts/importar-episodios.ts"
+    "serie:importar": "tsx scripts/importar-episodios.ts",
+    "personajes:generar": "tsx scripts/generar-personajes.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

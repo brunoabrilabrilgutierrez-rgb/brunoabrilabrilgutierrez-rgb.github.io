@@ -8,6 +8,10 @@ import { TemporadaPage } from "./pages/TemporadaPage";
 import { LogrosPage } from "./pages/LogrosPage";
 import { PokedexPage } from "./pages/PokedexPage";
 import { PokemonDetailPage } from "./pages/PokemonDetailPage";
+import { RegionesPage } from "./pages/RegionesPage";
+import { RegionDetailPage } from "./pages/RegionDetailPage";
+import { PersonajesPage } from "./pages/PersonajesPage";
+import { PersonajeDetailPage } from "./pages/PersonajeDetailPage";
 
 function NotFound() {
   return (
@@ -28,19 +32,10 @@ export default function App() {
         <Route path="cronologia/:temporadaId" element={<TemporadaPage />} />
         <Route path="pokedex" element={<PokedexPage />} />
         <Route path="pokedex/:id" element={<PokemonDetailPage />} />
-        <Route path="regiones" element={<PlaceholderPage title="Regiones" />} />
-        <Route
-          path="regiones/:id"
-          element={<PlaceholderPage title="Región" />}
-        />
-        <Route
-          path="personajes"
-          element={<PlaceholderPage title="Personajes" />}
-        />
-        <Route
-          path="personajes/:id"
-          element={<PlaceholderPage title="Personaje" />}
-        />
+        <Route path="regiones" element={<RegionesPage />} />
+        <Route path="regiones/:id" element={<RegionDetailPage />} />
+        <Route path="personajes" element={<PersonajesPage />} />
+        <Route path="personajes/:id" element={<PersonajeDetailPage />} />
         <Route
           path="favoritos"
           element={<PlaceholderPage title="Favoritos" />}

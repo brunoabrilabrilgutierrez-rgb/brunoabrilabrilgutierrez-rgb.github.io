@@ -30,6 +30,12 @@
 - Traducir los nombres de la línea evolutiva y las formas alternativas al español desde PokéAPI.
 - Verificar el cálculo de inmunidades completo de la tabla de tipos.
 
+## Fase 6
+
+- Verificar nombres oficiales españoles de líderes, campeones y profesores.
+- Confirmar temporadas de apariciones de personajes posteriores a Viajes definitivos.
+- Completar Pokémon principales pendientes en los personajes marcados.
+
 ## Fases siguientes
 
 - Fase 2: cargar y tipar el catálogo completo de temporadas y episodios.
