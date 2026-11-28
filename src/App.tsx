@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
+import { InicioPage } from "./pages/InicioPage";
 
 function NotFound() {
   return (
@@ -15,15 +16,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route
-          index
-          element={
-            <PlaceholderPage
-              title="Inicio"
-              description="Tu centro de mando Pokémon empieza aquí."
-            />
-          }
-        />
+        <Route index element={<InicioPage />} />
         <Route
           path="progreso"
           element={

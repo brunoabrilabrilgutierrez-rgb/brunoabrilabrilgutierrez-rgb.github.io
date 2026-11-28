@@ -42,6 +42,32 @@ La configuración de Vite usa `/ChronoTracker/` como base. Cambia ese valor y el
 
 Los datos se editarán en `src/data/*.json`. Cuando una información no pueda verificarse se marcará con `pendiente: true` y se mostrará como «dato pendiente de revisar».
 
+### Importar títulos y duraciones de episodios
+
+Los episodios se generan con títulos provisionales `Episodio N`. Para sustituirlos por datos comprobados:
+
+1. Crea un CSV con separador coma o punto y coma.
+2. Usa estas columnas:
+
+```csv
+temporada,numero,titulo,duracion
+1,1,Andar por ahí por primera vez,22
+1,2,Se busca una ciudad Pokémon,22
+```
+
+- `temporada`: número de temporada del catálogo.
+- `numero`: número dentro de esa temporada.
+- `titulo`: título oficial o comprobado.
+- `duracion`: duración en minutos.
+
+Ejecuta:
+
+```bash
+npm run serie:importar -- episodios.csv src/data/serie.json
+```
+
+`npm run serie:generar` vuelve a crear desde cero el catálogo base y elimina los datos importados; úsalo únicamente para una regeneración completa.
+
 ## Privacidad
 
 No hay backend ni analytics. El progreso y el perfil se guardarán únicamente en este dispositivo mediante el adaptador de almacenamiento local.
