@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useTheme } from "../hooks/useTheme";
+import { useAchievements } from "../hooks/useAchievements";
 
 const navItems = [
   { to: "/", label: "Inicio", short: "Inicio" },
@@ -11,6 +12,7 @@ const navItems = [
 
 export function Layout() {
   const { theme, setTheme } = useTheme();
+  const { newlyUnlocked, clearNewlyUnlocked } = useAchievements();
 
   return (
     <div className="min-h-svh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -58,6 +60,24 @@ export function Layout() {
       <main className="pb-20 md:pb-0">
         <Outlet />
       </main>
+
+      {newlyUnlocked.length > 0 && (
+        <div
+          role="status"
+          className="fixed bottom-20 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl bg-slate-950 px-4 py-3 text-sm text-white shadow-xl md:bottom-6"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <span>★ Nuevo logro: {newlyUnlocked.join(", ")}</span>
+            <button
+              type="button"
+              onClick={clearNewlyUnlocked}
+              className="shrink-0 font-bold text-rose-300"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      )}
 
       <nav
         aria-label="Navegación principal"

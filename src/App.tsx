@@ -5,6 +5,7 @@ import { InicioPage } from "./pages/InicioPage";
 import { ProgresoPage } from "./pages/ProgresoPage";
 import { CronologiaPage } from "./pages/CronologiaPage";
 import { TemporadaPage } from "./pages/TemporadaPage";
+import { LogrosPage } from "./pages/LogrosPage";
 
 function NotFound() {
   return (
@@ -51,7 +52,7 @@ export default function App() {
           path="perfil/compartido"
           element={<PlaceholderPage title="Perfil compartido" />}
         />
-        <Route path="logros" element={<PlaceholderPage title="Logros" />} />
+        <Route path="logros" element={<LogrosPage />} />
         <Route path="ajustes" element={<PlaceholderPage title="Ajustes" />} />
         <Route path="ayuda" element={<PlaceholderPage title="Ayuda" />} />
         <Route

@@ -18,6 +18,12 @@
 - Sustituir el gráfico semanal provisional por barras históricas reales una vez exista suficiente actividad en varios días.
 - Añadir confirmación y deshacer a todas las acciones masivas de películas y especiales.
 
+## Fase 4
+
+- Conectar títulos desbloqueados con el perfil editable.
+- Añadir temporadas, regiones y logros reales a las tarjetas compartidas.
+- Revisar el umbral de la serie completa cuando el catálogo pueda superar o quedar por debajo de los 1.384 episodios provisionales.
+
 ## Fases siguientes
 
 - Fase 2: cargar y tipar el catálogo completo de temporadas y episodios.
