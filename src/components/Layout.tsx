@@ -2,6 +2,8 @@ import { NavLink, Outlet } from "react-router-dom";
 import { useTheme } from "../hooks/useTheme";
 import { useAchievements } from "../hooks/useAchievements";
 import { usePwaInstall } from "../hooks/usePwaInstall";
+import { localeLabels, type Locale } from "../lib/i18n";
+import { useLocale } from "../hooks/useLocale";
 
 const navItems = [
   { to: "/", label: "Inicio", short: "Inicio" },
@@ -21,9 +23,25 @@ export function Layout() {
   const { theme, setTheme } = useTheme();
   const { newlyUnlocked, clearNewlyUnlocked } = useAchievements();
   const { canInstall, install } = usePwaInstall();
+  const { locale, setLocale } = useLocale();
 
   return (
     <div className="min-h-svh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <label className="sr-only md:hidden" htmlFor="idioma-movil">
+        Idioma
+      </label>
+      <select
+        id="idioma-movil"
+        value={locale}
+        onChange={(event) => setLocale(event.target.value as Locale)}
+        className="fixed right-3 top-3 z-50 min-h-10 rounded-xl border border-slate-200 bg-white px-2 text-xs font-bold shadow md:hidden dark:border-slate-700 dark:bg-slate-900"
+      >
+        {Object.entries(localeLabels).map(([value, label]) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
+      </select>
       <header className="sticky top-0 z-40 hidden border-b border-slate-200 bg-white/95 backdrop-blur md:block dark:border-slate-800 dark:bg-slate-950/95">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
           <NavLink
@@ -72,6 +90,21 @@ export function Layout() {
             <option value="system">Sistema</option>
             <option value="light">Claro</option>
             <option value="dark">Oscuro</option>
+          </select>
+          <label className="sr-only" htmlFor="idioma">
+            Idioma
+          </label>
+          <select
+            id="idioma"
+            value={locale}
+            onChange={(event) => setLocale(event.target.value as Locale)}
+            className="ml-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+          >
+            {Object.entries(localeLabels).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
           </select>
           {canInstall && (
             <button

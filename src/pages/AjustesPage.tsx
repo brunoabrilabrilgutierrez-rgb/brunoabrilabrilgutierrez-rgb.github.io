@@ -2,9 +2,12 @@ import { useState } from "react";
 import { useTheme } from "../hooks/useTheme";
 import { useProgress } from "../hooks/useProgress";
 import { storage } from "../lib/storage";
+import { localeLabels, type Locale } from "../lib/i18n";
+import { useLocale } from "../hooks/useLocale";
 
 export function AjustesPage() {
   const { theme, setTheme } = useTheme();
+  const { locale, setLocale } = useLocale();
   const [progress, setProgress] = useProgress();
   const [message, setMessage] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
@@ -47,6 +50,23 @@ export function AjustesPage() {
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <h1 className="text-3xl font-black">Ajustes</h1>
       <div className="mt-6 space-y-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="font-black">Idioma</h2>
+          <label className="mt-3 block text-sm">
+            Idioma de la aplicación
+            <select
+              value={locale}
+              onChange={(event) => setLocale(event.target.value as Locale)}
+              className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 dark:border-slate-700 dark:bg-slate-950"
+            >
+              {Object.entries(localeLabels).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <h2 className="font-black">Tema</h2>
           <div className="mt-3 grid grid-cols-3 gap-2">

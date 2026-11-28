@@ -48,7 +48,7 @@ if (!fs.existsSync(csvPath)) {
 const catalogo = JSON.parse(fs.readFileSync(jsonPath, "utf8")) as CatalogoSerie;
 const rows = parseCsv(fs.readFileSync(csvPath, "utf8"));
 const headers = rows.shift()?.map((header) => header.trim().toLowerCase());
-const required = ["temporada", "numero", "titulo", "duracion"];
+const required = ["temporada", "numero", "duracion"];
 if (!headers || required.some((header) => !headers.includes(header))) {
   console.error(
     "El CSV debe incluir las columnas: temporada, numero, titulo, duracion",
@@ -64,7 +64,10 @@ for (const row of rows) {
   const seasonNumber = Number(record.temporada);
   const episodeNumber = Number(record.numero);
   const duration = Number(record.duracion);
-  const title = record.titulo;
+  const titleEs = record.titulo_es ?? record.titulo ?? "";
+  const titleLatin = record.titulo_latino ?? "";
+  const titleEn = record.titulo_en ?? "";
+  const title = titleEs || titleLatin || titleEn;
 
   if (
     !Number.isInteger(seasonNumber) ||
@@ -88,7 +91,10 @@ for (const row of rows) {
     continue;
   }
 
-  episode.titulo = title;
+  if (titleEs) episode.tituloEs = titleEs;
+  if (titleLatin) episode.tituloLatino = titleLatin;
+  if (titleEn) episode.tituloEn = titleEn;
+  episode.titulo = titleEs || titleLatin || titleEn || episode.titulo;
   episode.pendiente =
     title === `Episodio ${episodeNumber}` ||
     title.toLowerCase().startsWith("pendiente");

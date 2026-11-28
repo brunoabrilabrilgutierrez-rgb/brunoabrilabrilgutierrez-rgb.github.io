@@ -12,10 +12,13 @@ import {
   markEpisode,
 } from "../lib/progreso";
 import { fetchPokemonSummary, type PokemonSummary } from "../lib/pokeapi";
+import { getEpisodeTitle } from "../lib/i18n";
+import { useLocale } from "../hooks/useLocale";
 
 export function InicioPage() {
   const catalogo = serie as CatalogoSerie;
   const [progress, setProgress] = useProgress();
+  const { locale } = useLocale();
   const episodios = catalogo.temporadas.reduce(
     (total, temporada) => total + temporada.episodios.length,
     0,
@@ -23,6 +26,7 @@ export function InicioPage() {
   const percentage = getProgressPercentage(catalogo, progress);
   const seen = getSeenEpisodeCount(catalogo, progress);
   const next = getNextEpisode(catalogo, progress);
+  const nextTitle = next ? getEpisodeTitle(next, locale) : null;
   const remaining = getRemainingMinutes(catalogo, progress);
   const [pokemonDay, setPokemonDay] = useState<PokemonSummary | null>(null);
 
@@ -55,9 +59,9 @@ export function InicioPage() {
             Continuar viendo
           </p>
           <h1 className="mt-2 text-2xl font-black">
-            Episodio {next.numeroGlobal}: {next.titulo}
+            Episodio {next.numeroGlobal}: {nextTitle?.title ?? next.titulo}
           </h1>
-          {next.pendiente && (
+          {(next.pendiente || nextTitle?.pending) && (
             <p className="mt-2 text-sm text-amber-200">
               dato pendiente de revisar
             </p>

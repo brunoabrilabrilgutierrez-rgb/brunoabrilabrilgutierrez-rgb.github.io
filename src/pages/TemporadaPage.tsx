@@ -3,6 +3,8 @@ import { useParams } from "react-router-dom";
 import serie from "../data/serie.json";
 import type { CatalogoSerie, EpisodioSerie } from "../data/serie";
 import type { EpisodeProgress } from "../store/progreso";
+import { getEpisodeTitle } from "../lib/i18n";
+import { useLocale } from "../hooks/useLocale";
 import { useProgress } from "../hooks/useProgress";
 import { markEpisode, markThroughEpisode } from "../lib/progreso";
 
@@ -13,6 +15,7 @@ export function TemporadaPage() {
   const catalogo = serie as CatalogoSerie;
   const season = catalogo.temporadas.find((item) => item.id === temporadaId);
   const [progress, setProgress] = useProgress();
+  const { locale } = useLocale();
   const [filter, setFilter] = useState<Filter>("todos");
   const [search, setSearch] = useState("");
   const [undo, setUndo] = useState<"season" | null>(null);
@@ -26,12 +29,12 @@ export function TemporadaPage() {
         filter === "todos" || (filter === "vistos" ? seen : !seen);
       const matchesSearch =
         !search ||
-        episode.titulo
-          .toLocaleLowerCase("es")
+        getEpisodeTitle(episode, locale)
+          .title.toLocaleLowerCase("es")
           .includes(search.toLocaleLowerCase("es"));
       return matchesFilter && matchesSearch;
     });
-  }, [filter, progress, search, season]);
+  }, [filter, locale, progress, search, season]);
 
   if (!season) {
     return (
@@ -155,6 +158,7 @@ export function TemporadaPage() {
         {episodes.map((episode) => {
           const entry = progress.episodes[episode.id];
           const seen = Boolean(entry?.seenAt);
+          const localized = getEpisodeTitle(episode, locale);
           return (
             <article
               id={episode.id}
@@ -170,8 +174,8 @@ export function TemporadaPage() {
                   type="button"
                   aria-label={
                     seen
-                      ? `Marcar ${episode.titulo} como pendiente`
-                      : `Marcar ${episode.titulo} como visto`
+                      ? `Marcar ${localized.title} como pendiente`
+                      : `Marcar ${localized.title} como visto`
                   }
                   onClick={() =>
                     setProgress(markEpisode(progress, episode.id, !seen))
@@ -184,8 +188,8 @@ export function TemporadaPage() {
                   <p className="text-xs font-bold text-slate-500">
                     Episodio {episode.numeroTemporada} · {episode.duracion} min
                   </p>
-                  <h2 className="mt-1 font-bold">{episode.titulo}</h2>
-                  {episode.pendiente && (
+                  <h2 className="mt-1 font-bold">{localized.title}</h2>
+                  {(episode.pendiente || localized.pending) && (
                     <p className="mt-1 text-xs text-amber-700">
                       dato pendiente de revisar
                     </p>

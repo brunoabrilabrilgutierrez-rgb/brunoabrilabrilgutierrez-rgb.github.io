@@ -64,3 +64,9 @@
 - Verificar la instalación PWA en Android, iOS y escritorio.
 - Añadir PNG reales si se exige soporte de navegadores antiguos.
 - Completar IndexedDB si se quiere cachear más allá de localStorage.
+
+## Idiomas
+
+- Traducir las etiquetas completas de todas las pantallas al inglés y español latino.
+- Importar títulos reales de episodios por `titulo_es`, `titulo_latino` y `titulo_en`.
+- Verificar los títulos de películas y especiales en los tres idiomas.

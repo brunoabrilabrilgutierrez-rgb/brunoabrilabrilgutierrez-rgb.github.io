@@ -60,6 +60,18 @@ temporada,numero,titulo,duracion
 - `titulo`: título oficial o comprobado.
 - `duracion`: duración en minutos.
 
+También puedes importar títulos localizados con estas columnas opcionales:
+
+```csv
+temporada,numero,titulo,titulo_es,titulo_latino,titulo_en,duracion
+1,1,Andar por ahí por primera vez,Andar por ahí por primera vez,¡Atrápalos ya!,Pokémon - I Choose You!,22
+```
+
+- `titulo_es`: español de España.
+- `titulo_latino`: español latino.
+- `titulo_en`: inglés.
+- Si falta un título localizado, ChronoTrack conserva el título base y muestra «dato pendiente de revisar» cuando corresponda.
+
 Ejecuta:
 
 ```bash

@@ -3,6 +3,9 @@ export interface EpisodioSerie {
   numeroGlobal: number;
   numeroTemporada: number;
   titulo: string;
+  tituloEs?: string;
+  tituloLatino?: string;
+  tituloEn?: string;
   duracion: number;
   especial: boolean;
   pendiente: boolean;
