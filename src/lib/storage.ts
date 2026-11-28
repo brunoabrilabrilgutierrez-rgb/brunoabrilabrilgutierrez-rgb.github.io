@@ -3,6 +3,8 @@ export interface StorageAdapter {
   write<T>(key: string, value: T): void;
   remove(key: string): void;
   clear(): void;
+  exportData(): string;
+  importData<T>(payload: string): T;
 }
 
 export class LocalStorageAdapter implements StorageAdapter {
@@ -26,6 +28,39 @@ export class LocalStorageAdapter implements StorageAdapter {
 
   clear(): void {
     localStorage.clear();
+  }
+
+  exportData(): string {
+    const data: Record<string, unknown> = {};
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (key?.startsWith("chronotrack.")) {
+        data[key] = this.read(key);
+      }
+    }
+    return JSON.stringify({ format: "chronotrack", version: 1, data }, null, 2);
+  }
+
+  importData<T>(payload: string): T {
+    const parsed = JSON.parse(payload) as {
+      format?: string;
+      version?: number;
+      data?: Record<string, unknown>;
+    };
+    if (
+      parsed.format !== "chronotrack" ||
+      parsed.version !== 1 ||
+      !parsed.data
+    ) {
+      throw new Error(
+        "El archivo no pertenece a una copia de seguridad compatible.",
+      );
+    }
+    for (const [key, value] of Object.entries(parsed.data)) {
+      if (!key.startsWith("chronotrack.") || typeof key !== "string") continue;
+      this.write(key, value);
+    }
+    return parsed.data as T;
   }
 }
 

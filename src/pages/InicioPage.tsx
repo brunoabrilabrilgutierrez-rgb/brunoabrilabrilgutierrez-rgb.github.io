@@ -1,60 +1,104 @@
+import { NavLink } from "react-router-dom";
 import serie from "../data/serie.json";
 import type { CatalogoSerie } from "../data/serie";
+import { useProgress } from "../hooks/useProgress";
+import {
+  formatDuration,
+  getNextEpisode,
+  getProgressPercentage,
+  getRemainingMinutes,
+  getSeenEpisodeCount,
+  markEpisode,
+} from "../lib/progreso";
 
 export function InicioPage() {
   const catalogo = serie as CatalogoSerie;
+  const [progress, setProgress] = useProgress();
   const episodios = catalogo.temporadas.reduce(
     (total, temporada) => total + temporada.episodios.length,
     0,
   );
+  const percentage = getProgressPercentage(catalogo, progress);
+  const seen = getSeenEpisodeCount(catalogo, progress);
+  const next = getNextEpisode(catalogo, progress);
+  const remaining = getRemainingMinutes(catalogo, progress);
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-slate-200 px-6 py-8 dark:border-slate-800">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-rose-600 dark:text-rose-400">
-            Centro de mando
+      {next && (
+        <div className="mb-6 rounded-3xl bg-slate-950 p-6 text-white shadow-xl dark:bg-rose-950">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-rose-300">
+            Continuar viendo
           </p>
-          <h1 className="mt-2 text-3xl font-black text-slate-950 dark:text-white">
-            Bienvenido, entrenador
+          <h1 className="mt-2 text-2xl font-black">
+            Episodio {next.numeroGlobal}: {next.titulo}
           </h1>
-          <p className="mt-3 text-slate-600 dark:text-slate-300">
-            El progreso del anime es el corazón de ChronoTrack.
+          {next.pendiente && (
+            <p className="mt-2 text-sm text-amber-200">
+              dato pendiente de revisar
+            </p>
+          )}
+          <p className="mt-2 text-sm text-slate-300">{next.duracion} minutos</p>
+          <button
+            type="button"
+            onClick={() => setProgress(markEpisode(progress, next.id))}
+            className="mt-5 min-h-12 w-full rounded-2xl bg-rose-500 px-5 py-3 font-bold text-white hover:bg-rose-400"
+          >
+            Marcar como visto y pasar al siguiente
+          </button>
+        </div>
+      )}
+
+      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="border-b border-slate-200 px-6 py-6 dark:border-slate-800">
+          <div className="flex items-end justify-between">
+            <div>
+              <p className="text-sm font-semibold text-slate-500">
+                Progreso total
+              </p>
+              <p className="mt-1 text-3xl font-black">{percentage}%</p>
+            </div>
+            <p className="text-sm text-slate-500">
+              {seen}/{episodios} episodios
+            </p>
+          </div>
+          <div className="mt-4 h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <div
+              className="h-full rounded-full bg-rose-500"
+              style={{ width: `${percentage}%` }}
+            />
+          </div>
+          <p className="mt-3 text-sm text-slate-500">
+            Tiempo restante estimado: {formatDuration(remaining)}
           </p>
         </div>
 
         <dl className="grid grid-cols-3 divide-x divide-slate-200 dark:divide-slate-800">
-          <div className="px-3 py-6 text-center sm:px-6">
-            <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              Temporadas
-            </dt>
-            <dd className="mt-1 text-2xl font-black text-slate-950 dark:text-white">
+          <div className="px-3 py-6 text-center">
+            <dt className="text-xs text-slate-500">Temporadas</dt>
+            <dd className="mt-1 text-2xl font-black">
               {catalogo.temporadas.length}
             </dd>
           </div>
-          <div className="px-3 py-6 text-center sm:px-6">
-            <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              Episodios
-            </dt>
-            <dd className="mt-1 text-2xl font-black text-slate-950 dark:text-white">
-              {episodios}
-            </dd>
+          <div className="px-3 py-6 text-center">
+            <dt className="text-xs text-slate-500">Episodios</dt>
+            <dd className="mt-1 text-2xl font-black">{episodios}</dd>
           </div>
-          <div className="px-3 py-6 text-center sm:px-6">
-            <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              Películas
-            </dt>
-            <dd className="mt-1 text-2xl font-black text-slate-950 dark:text-white">
+          <div className="px-3 py-6 text-center">
+            <dt className="text-xs text-slate-500">Películas</dt>
+            <dd className="mt-1 text-2xl font-black">
               {catalogo.peliculas.length}
             </dd>
           </div>
         </dl>
-
-        <div className="border-t border-slate-200 px-6 py-5 text-sm text-amber-800 dark:border-slate-800 dark:text-amber-300">
-          Los títulos todavía no están cargados. Importa un CSV cuando tengas
-          datos comprobados.
-        </div>
       </div>
+
+      <NavLink
+        to="/cronologia"
+        className="mt-6 flex min-h-14 items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 font-bold dark:border-slate-800 dark:bg-slate-900"
+      >
+        Abrir cronología <span aria-hidden="true">→</span>
+      </NavLink>
     </section>
   );
 }

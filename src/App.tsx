@@ -2,6 +2,9 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { InicioPage } from "./pages/InicioPage";
+import { ProgresoPage } from "./pages/ProgresoPage";
+import { CronologiaPage } from "./pages/CronologiaPage";
+import { TemporadaPage } from "./pages/TemporadaPage";
 
 function NotFound() {
   return (
@@ -17,23 +20,9 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<InicioPage />} />
-        <Route
-          path="progreso"
-          element={
-            <PlaceholderPage
-              title="Progreso"
-              description="Continuar viendo y estadística detallada."
-            />
-          }
-        />
-        <Route
-          path="cronologia"
-          element={<PlaceholderPage title="Cronología" />}
-        />
-        <Route
-          path="cronologia/:temporadaId"
-          element={<PlaceholderPage title="Temporada" />}
-        />
+        <Route path="progreso" element={<ProgresoPage />} />
+        <Route path="cronologia" element={<CronologiaPage />} />
+        <Route path="cronologia/:temporadaId" element={<TemporadaPage />} />
         <Route path="pokedex" element={<PlaceholderPage title="Pokédex" />} />
         <Route
           path="pokedex/:id"

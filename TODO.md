@@ -12,6 +12,12 @@
 - Sustituir los datos provisionales de las 23 películas y los especiales cuando estén comprobados.
 - Confirmar los totales territoriales de episodios, ya que pueden variar por emisión y episodios no emitidos.
 
+## Fase 3
+
+- Añadir progreso por región actual y ritmos basados también en minutos por día.
+- Sustituir el gráfico semanal provisional por barras históricas reales una vez exista suficiente actividad en varios días.
+- Añadir confirmación y deshacer a todas las acciones masivas de películas y especiales.
+
 ## Fases siguientes
 
 - Fase 2: cargar y tipar el catálogo completo de temporadas y episodios.
