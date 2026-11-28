@@ -1,0 +1,85 @@
+import { NavLink, Outlet } from "react-router-dom";
+import { useTheme } from "../hooks/useTheme";
+
+const navItems = [
+  { to: "/", label: "Inicio", short: "Inicio" },
+  { to: "/progreso", label: "Progreso", short: "Progreso" },
+  { to: "/cronologia", label: "Cronología", short: "Serie" },
+  { to: "/pokedex", label: "Pokédex", short: "Pokédex" },
+  { to: "/perfil", label: "Perfil", short: "Perfil" },
+];
+
+export function Layout() {
+  const { theme, setTheme } = useTheme();
+
+  return (
+    <div className="min-h-svh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <header className="sticky top-0 z-40 hidden border-b border-slate-200 bg-white/95 backdrop-blur md:block dark:border-slate-800 dark:bg-slate-950/95">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+          <NavLink
+            to="/"
+            className="text-xl font-black tracking-tight text-rose-600 dark:text-rose-400"
+          >
+            ChronoTrack
+          </NavLink>
+          <nav
+            aria-label="Navegación principal"
+            className="flex items-center gap-1"
+          >
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) =>
+                  `rounded-xl px-3 py-2 text-sm font-semibold transition ${isActive ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900"}`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+          <label className="sr-only" htmlFor="tema">
+            Tema
+          </label>
+          <select
+            id="tema"
+            value={theme}
+            onChange={(event) => setTheme(event.target.value as typeof theme)}
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+          >
+            <option value="system">Sistema</option>
+            <option value="light">Claro</option>
+            <option value="dark">Oscuro</option>
+          </select>
+        </div>
+      </header>
+
+      <main className="pb-20 md:pb-0">
+        <Outlet />
+      </main>
+
+      <nav
+        aria-label="Navegación principal"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95"
+      >
+        {navItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.to === "/"}
+            className={({ isActive }) =>
+              `flex min-h-16 flex-col items-center justify-center text-xs font-bold ${isActive ? "text-rose-600 dark:text-rose-400" : "text-slate-500 dark:text-slate-400"}`
+            }
+          >
+            <span
+              aria-hidden="true"
+              className="mb-1 h-1.5 w-1.5 rounded-full bg-current"
+            />
+            {item.short}
+          </NavLink>
+        ))}
+      </nav>
+    </div>
+  );
+}
