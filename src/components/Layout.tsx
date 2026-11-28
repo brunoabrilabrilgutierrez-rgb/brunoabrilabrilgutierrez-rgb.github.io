@@ -11,6 +11,7 @@ const navItems = [
   { to: "/cronologia", label: "Cronología", short: "Serie" },
   { to: "/peliculas", label: "Películas", short: "Películas" },
   { to: "/pokedex", label: "Pokédex", short: "Pokédex" },
+  { to: "/logros", label: "Logros", short: "Logros" },
   { to: "/perfil", label: "Perfil", short: "Perfil" },
 ];
 
@@ -153,7 +154,7 @@ export function Layout() {
 
       <nav
         aria-label="Navegación principal"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-slate-200 bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-7 border-t border-slate-200 bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95"
       >
         {navItems.map((item) => (
           <NavLink

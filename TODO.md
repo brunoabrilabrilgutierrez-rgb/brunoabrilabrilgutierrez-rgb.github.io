@@ -81,3 +81,8 @@
 - Revisar espaciados y contraste en todas las pantallas con navegadores móviles reales.
 - Completar la traducción completa de botones, etiquetas y mensajes.
 - Verificar listas largas y estados vacíos con datos reales importados.
+
+## Logros
+
+- Sustituir los umbrales de temporadas provisionales si cambia el catálogo.
+- Añadir logros de puntos de racha o maratones adicionales.
