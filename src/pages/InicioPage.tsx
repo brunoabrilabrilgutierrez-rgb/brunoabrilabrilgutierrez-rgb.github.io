@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
 import serie from "../data/serie.json";
 import type { CatalogoSerie } from "../data/serie";
 import { useProgress } from "../hooks/useProgress";
@@ -10,6 +11,7 @@ import {
   getSeenEpisodeCount,
   markEpisode,
 } from "../lib/progreso";
+import { fetchPokemonSummary, type PokemonSummary } from "../lib/pokeapi";
 
 export function InicioPage() {
   const catalogo = serie as CatalogoSerie;
@@ -22,6 +24,28 @@ export function InicioPage() {
   const seen = getSeenEpisodeCount(catalogo, progress);
   const next = getNextEpisode(catalogo, progress);
   const remaining = getRemainingMinutes(catalogo, progress);
+  const [pokemonDay, setPokemonDay] = useState<PokemonSummary | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const seed = Number(
+      new Date().toISOString().slice(0, 10).replaceAll("-", ""),
+    );
+    const id = (seed % 1025) + 1;
+    fetchPokemonSummary(
+      `pokemon-${id}`,
+      `https://pokeapi.co/api/v2/pokemon/${id}`,
+    )
+      .then((item) => {
+        if (active) setPokemonDay(item);
+      })
+      .catch(() => {
+        if (active) setPokemonDay(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
@@ -99,6 +123,28 @@ export function InicioPage() {
       >
         Abrir cronología <span aria-hidden="true">→</span>
       </NavLink>
+
+      {pokemonDay && (
+        <NavLink
+          to={`/pokedex/${pokemonDay.id}`}
+          className="mt-4 flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+        >
+          {pokemonDay.sprite && (
+            <img
+              src={pokemonDay.sprite}
+              alt=""
+              loading="lazy"
+              className="h-20 w-20 object-contain"
+            />
+          )}
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-rose-600">
+              Pokémon del día
+            </p>
+            <p className="mt-1 text-xl font-black">{pokemonDay.spanishName}</p>
+          </div>
+        </NavLink>
+      )}
     </section>
   );
 }

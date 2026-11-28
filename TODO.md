@@ -24,6 +24,12 @@
 - Añadir temporadas, regiones y logros reales a las tarjetas compartidas.
 - Revisar el umbral de la serie completa cuando el catálogo pueda superar o quedar por debajo de los 1.384 episodios provisionales.
 
+## Fase 5
+
+- Completar caché de todas las fichas visitadas con índices persistentes y recuperación offline.
+- Traducir los nombres de la línea evolutiva y las formas alternativas al español desde PokéAPI.
+- Verificar el cálculo de inmunidades completo de la tabla de tipos.
+
 ## Fases siguientes
 
 - Fase 2: cargar y tipar el catálogo completo de temporadas y episodios.

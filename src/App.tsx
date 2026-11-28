@@ -6,6 +6,8 @@ import { ProgresoPage } from "./pages/ProgresoPage";
 import { CronologiaPage } from "./pages/CronologiaPage";
 import { TemporadaPage } from "./pages/TemporadaPage";
 import { LogrosPage } from "./pages/LogrosPage";
+import { PokedexPage } from "./pages/PokedexPage";
+import { PokemonDetailPage } from "./pages/PokemonDetailPage";
 
 function NotFound() {
   return (
@@ -24,11 +26,8 @@ export default function App() {
         <Route path="progreso" element={<ProgresoPage />} />
         <Route path="cronologia" element={<CronologiaPage />} />
         <Route path="cronologia/:temporadaId" element={<TemporadaPage />} />
-        <Route path="pokedex" element={<PlaceholderPage title="Pokédex" />} />
-        <Route
-          path="pokedex/:id"
-          element={<PlaceholderPage title="Ficha Pokémon" />}
-        />
+        <Route path="pokedex" element={<PokedexPage />} />
+        <Route path="pokedex/:id" element={<PokemonDetailPage />} />
         <Route path="regiones" element={<PlaceholderPage title="Regiones" />} />
         <Route
           path="regiones/:id"
