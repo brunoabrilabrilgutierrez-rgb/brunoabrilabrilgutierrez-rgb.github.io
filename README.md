@@ -36,7 +36,7 @@ En GitHub:
 2. En **Build and deployment**, elige **GitHub Actions**.
 3. Haz push a `main`.
 
-La configuración de Vite usa `/ChronoTracker/` como base. Cambia ese valor y el nombre del workflow si el repositorio usa otro nombre.
+El repositorio debe llamarse `brunoabrilabrilgutierrez-rgb.github.io` para publicar en la raíz de GitHub Pages. Vite usa `/` como base.
 
 ## Datos
 

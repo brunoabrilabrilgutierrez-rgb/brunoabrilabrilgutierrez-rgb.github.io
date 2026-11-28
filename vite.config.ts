@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
-  base: "/ChronoTracker/",
+  base: "/",
   plugins: [
     react(),
     tailwindcss(),
@@ -19,16 +19,16 @@ export default defineConfig({
         theme_color: "#e11d48",
         background_color: "#ffffff",
         display: "standalone",
-        start_url: "/ChronoTracker/",
-        scope: "/ChronoTracker/",
+        start_url: "/",
+        scope: "/",
         icons: [
           {
-            src: "/ChronoTracker/icon-192.svg",
+            src: "/icon-192.svg",
             sizes: "192x192",
             type: "image/svg+xml",
           },
           {
-            src: "/ChronoTracker/icon-512.svg",
+            src: "/icon-512.svg",
             sizes: "512x512",
             type: "image/svg+xml",
           },
