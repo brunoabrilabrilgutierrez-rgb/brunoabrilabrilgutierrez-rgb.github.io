@@ -42,6 +42,12 @@
 - Mostrar nombres oficiales de Pokémon en español dentro de los resultados globales.
 - Añadir enlaces rápidos de Favoritos y Buscar a la navegación móvil.
 
+## Fase 8
+
+- Añadir equipo visual con sprites desde PokéAPI.
+- Permitir seleccionar individualmente los logros destacados.
+- Generar miniaturas locales sin servicios externos.
+
 ## Fases siguientes
 
 - Fase 2: cargar y tipar el catálogo completo de temporadas y episodios.

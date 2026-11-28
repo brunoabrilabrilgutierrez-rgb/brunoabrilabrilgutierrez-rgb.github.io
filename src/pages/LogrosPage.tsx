@@ -8,6 +8,9 @@ import {
   getRegionProgress,
   regionAchievementId,
 } from "../lib/logros";
+import { storage } from "../lib/storage";
+import type { ProfileData } from "../store/perfil";
+import { defaultProfile } from "../store/perfil";
 
 const regions = [
   "Kanto",
@@ -34,6 +37,9 @@ export function LogrosPage() {
       return;
     }
     setEquippedTitle(title);
+    const profile =
+      storage.read<ProfileData>("chronotrack.profile") ?? defaultProfile();
+    storage.write("chronotrack.profile", { ...profile, title });
     setMessage(`Título equipado: ${title}`);
   };
 

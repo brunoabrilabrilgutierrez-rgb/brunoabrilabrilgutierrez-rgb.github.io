@@ -15,6 +15,8 @@ import { PersonajeDetailPage } from "./pages/PersonajeDetailPage";
 import { FavoritosPage } from "./pages/FavoritosPage";
 import { BuscarPage } from "./pages/BuscarPage";
 import { AjustesPage } from "./pages/AjustesPage";
+import { PerfilPage } from "./pages/PerfilPage";
+import { PerfilCompartidoPage } from "./pages/PerfilCompartidoPage";
 
 function NotFound() {
   return (
@@ -41,11 +43,8 @@ export default function App() {
         <Route path="personajes/:id" element={<PersonajeDetailPage />} />
         <Route path="favoritos" element={<FavoritosPage />} />
         <Route path="buscar" element={<BuscarPage />} />
-        <Route path="perfil" element={<PlaceholderPage title="Perfil" />} />
-        <Route
-          path="perfil/compartido"
-          element={<PlaceholderPage title="Perfil compartido" />}
-        />
+        <Route path="perfil" element={<PerfilPage />} />
+        <Route path="perfil/compartido" element={<PerfilCompartidoPage />} />
         <Route path="logros" element={<LogrosPage />} />
         <Route path="ajustes" element={<AjustesPage />} />
         <Route path="ayuda" element={<PlaceholderPage title="Ayuda" />} />
