@@ -4,3 +4,4 @@
 export const paypalUrl: string = "";
 export const supportUrl: string = paypalUrl;
 export const supportEmail = "brunoabrilabrilgutierrez@gmail.com";
+export const adsenseClient = "ca-pub-5357233277960843";

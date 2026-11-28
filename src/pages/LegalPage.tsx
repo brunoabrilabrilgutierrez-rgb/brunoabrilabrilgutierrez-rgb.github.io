@@ -39,6 +39,18 @@ export function LegalPage() {
             de PokéAPI. Los datos comprobados se pueden revisar antes de usar.
           </p>
         </section>
+        <section>
+          <h2 className="font-black text-slate-950 dark:text-white">
+            Anuncios publicitarios
+          </h2>
+          <p className="mt-2">
+            Chorno Tracker puede cargar Google AdSense solo después de aceptar
+            la publicidad opcional. Google puede usar cookies o identificadores
+            para medir anuncios y mostrar contenido relevante. Si rechazas, no
+            se cargará el script publicitario. Puedes cambiar la decisión desde
+            Ajustes.
+          </p>
+        </section>
       </div>
     </section>
   );

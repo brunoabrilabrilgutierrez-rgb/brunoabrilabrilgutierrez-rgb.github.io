@@ -5,6 +5,7 @@ import { usePwaInstall } from "../hooks/usePwaInstall";
 import { localeLabels, type Locale } from "../lib/i18n";
 import { useLocale } from "../hooks/useLocale";
 import { useSeriesEdition } from "../hooks/useSeriesEdition";
+import { useAdConsent } from "../hooks/useAdConsent";
 
 const navItems = [
   { to: "/", label: "Inicio", short: "Inicio" },
@@ -28,6 +29,7 @@ export function Layout() {
   const { canInstall, install } = usePwaInstall();
   const { locale, setLocale } = useLocale();
   const { edition, setEdition } = useSeriesEdition();
+  const { consent, updateConsent } = useAdConsent();
   const changeLocale = (nextLocale: Locale) => {
     setLocale(nextLocale);
     if (nextLocale === "ja") setEdition("oriental");
@@ -125,6 +127,37 @@ export function Layout() {
             >
               Instalar app
             </button>
+          )}
+
+          {consent === null && (
+            <div
+              role="dialog"
+              aria-label="Configuración de anuncios"
+              className="fixed bottom-20 left-1/2 z-[60] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl md:bottom-6 dark:border-slate-700 dark:bg-slate-900"
+            >
+              <p className="font-black">Publicidad opcional</p>
+              <p className="mt-1 text-sm text-slate-500">
+                Podemos usar Google AdSense para mostrar anuncios y medir su
+                rendimiento. Puedes rechazar y seguir usando la app sin
+                anuncios.
+              </p>
+              <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => updateConsent("accepted")}
+                  className="min-h-11 rounded-xl bg-rose-600 px-4 font-bold text-white"
+                >
+                  Aceptar anuncios
+                </button>
+                <button
+                  type="button"
+                  onClick={() => updateConsent("rejected")}
+                  className="min-h-11 rounded-xl border border-slate-300 px-4 font-bold dark:border-slate-700"
+                >
+                  Rechazar
+                </button>
+              </div>
+            </div>
           )}
         </div>
       </header>

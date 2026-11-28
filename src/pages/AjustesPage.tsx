@@ -5,11 +5,13 @@ import { storage } from "../lib/storage";
 import { localeLabels, type Locale } from "../lib/i18n";
 import { useLocale } from "../hooks/useLocale";
 import { useSeriesEdition } from "../hooks/useSeriesEdition";
+import { useAdConsent } from "../hooks/useAdConsent";
 
 export function AjustesPage() {
   const { theme, setTheme } = useTheme();
   const { locale, setLocale } = useLocale();
   const { edition, setEdition } = useSeriesEdition();
+  const { consent, updateConsent } = useAdConsent();
   const changeLocale = (nextLocale: Locale) => {
     setLocale(nextLocale);
     if (nextLocale === "ja") setEdition("oriental");
@@ -59,6 +61,32 @@ export function AjustesPage() {
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <h1 className="text-3xl font-black">Ajustes</h1>
       <div className="mt-6 space-y-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="font-black">Publicidad</h2>
+          <p className="mt-2 text-sm text-slate-500">
+            {consent === "accepted"
+              ? "Google AdSense está activado."
+              : consent === "rejected"
+                ? "Los anuncios están desactivados."
+                : "Todavía no has elegido una opción."}
+          </p>
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => updateConsent("accepted")}
+              className="min-h-11 rounded-xl bg-rose-600 px-4 text-sm font-bold text-white"
+            >
+              Permitir anuncios
+            </button>
+            <button
+              type="button"
+              onClick={() => updateConsent("rejected")}
+              className="min-h-11 rounded-xl border border-slate-300 px-4 text-sm font-bold dark:border-slate-700"
+            >
+              Desactivar anuncios
+            </button>
+          </div>
+        </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <h2 className="font-black">Idioma</h2>
           <label className="mt-3 block text-sm">
