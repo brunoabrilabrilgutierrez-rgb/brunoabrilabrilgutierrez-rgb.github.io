@@ -3,3 +3,4 @@
 // Ejemplo botón alojado: "https://www.paypal.com/donate/?hosted_button_id=TU_ID"
 export const paypalUrl: string = "";
 export const supportUrl: string = paypalUrl;
+export const supportEmail = "brunoabrilabrilgutierrez@gmail.com";

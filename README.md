@@ -93,6 +93,11 @@ Edita `src/config/support.ts` y añade tu enlace público:
 
 La página `/apoya` mostrará cantidades de 1, 3, 5, 10 y 20 euros, además de una cantidad personalizada.
 
+## Contacto
+
+El apartado de apoyo incluye un enlace para enviar mensajes a
+`brunoabrilabrilgutierrez@gmail.com`.
+
 ## Instalar como PWA
 
 La aplicación se puede instalar desde navegadores compatibles mediante el botón «Instalar app». El Service Worker conserva la aplicación, los datos locales y las respuestas visitadas de PokéAPI.

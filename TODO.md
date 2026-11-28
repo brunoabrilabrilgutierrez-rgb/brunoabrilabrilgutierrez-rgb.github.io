@@ -70,3 +70,9 @@
 - Traducir las etiquetas completas de todas las pantallas al inglés y español latino.
 - Importar títulos reales de episodios por `titulo_es`, `titulo_latino` y `titulo_en`.
 - Verificar los títulos de películas y especiales en los tres idiomas.
+
+## Pulido visual
+
+- Revisar espaciados y contraste en todas las pantallas con navegadores móviles reales.
+- Completar la traducción completa de botones, etiquetas y mensajes.
+- Verificar listas largas y estados vacíos con datos reales importados.

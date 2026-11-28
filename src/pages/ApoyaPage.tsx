@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { paypalUrl, supportUrl } from "../config/support";
+import { paypalUrl, supportEmail, supportUrl } from "../config/support";
 
 const fixedAmounts = [1, 3, 5, 10, 20];
 
@@ -28,11 +28,11 @@ export function ApoyaPage() {
         enlace de apoyo, podrás usarlo aquí.
       </p>
       {!supportUrl ? (
-        <p className="mt-6 rounded-2xl border border-dashed border-slate-300 p-5 text-sm text-slate-500">
-          El enlace de PayPal todavía no está configurado. Añade tu enlace
-          público en
-          <code className="mx-1">src/config/support.ts</code>.
-        </p>
+        <div className="mt-6 space-y-3">
+          <p className="rounded-2xl border border-dashed border-slate-300 p-5 text-sm text-slate-500">
+            Las donaciones por PayPal todavía no están configuradas.
+          </p>
+        </div>
       ) : (
         <div className="mt-7">
           <h2 className="font-black">Elige una cantidad</h2>
@@ -95,6 +95,23 @@ export function ApoyaPage() {
           </div>
         </div>
       )}
+
+      <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="font-black">Contacto directo</h2>
+        <p className="mt-2 text-sm text-slate-500">
+          Escríbeme sugerencias, errores o propuestas de colaboración.
+        </p>
+        <a
+          href={`mailto:${supportEmail}?subject=${encodeURIComponent(
+            "Contacto con Chorno Tracker",
+          )}&body=${encodeURIComponent(
+            "Hola, me gustaría hablar sobre Chorno Tracker.",
+          )}`}
+          className="mt-4 flex min-h-12 items-center justify-center rounded-2xl bg-slate-950 px-5 font-bold text-white dark:bg-rose-600"
+        >
+          Enviar correo
+        </a>
+      </div>
     </section>
   );
 }
