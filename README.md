@@ -71,3 +71,11 @@ npm run serie:importar -- episodios.csv src/data/serie.json
 ## Privacidad
 
 No hay backend ni analytics. El progreso y el perfil se guardarán únicamente en este dispositivo mediante el adaptador de almacenamiento local.
+
+## Instalar como PWA
+
+La aplicación se puede instalar desde navegadores compatibles mediante el botón «Instalar app». El Service Worker conserva la aplicación, los datos locales y las respuestas visitadas de PokéAPI.
+
+## Cuentas futuras
+
+Consulta [docs/AÑADIR_CUENTAS.md](docs/AÑADIR_CUENTAS.md) para preparar una implementación posterior con Supabase sin reemplazar las pantallas.

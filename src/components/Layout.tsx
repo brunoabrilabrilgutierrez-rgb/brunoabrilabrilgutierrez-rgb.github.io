@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useTheme } from "../hooks/useTheme";
 import { useAchievements } from "../hooks/useAchievements";
+import { usePwaInstall } from "../hooks/usePwaInstall";
 
 const navItems = [
   { to: "/", label: "Inicio", short: "Inicio" },
@@ -19,6 +20,7 @@ const extraNavItems = [
 export function Layout() {
   const { theme, setTheme } = useTheme();
   const { newlyUnlocked, clearNewlyUnlocked } = useAchievements();
+  const { canInstall, install } = usePwaInstall();
 
   return (
     <div className="min-h-svh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -71,6 +73,15 @@ export function Layout() {
             <option value="light">Claro</option>
             <option value="dark">Oscuro</option>
           </select>
+          {canInstall && (
+            <button
+              type="button"
+              onClick={() => void install()}
+              className="ml-2 min-h-10 rounded-xl bg-rose-600 px-3 text-sm font-bold text-white"
+            >
+              Instalar app
+            </button>
+          )}
         </div>
       </header>
 
@@ -94,6 +105,16 @@ export function Layout() {
             </button>
           </div>
         </div>
+      )}
+
+      {canInstall && (
+        <button
+          type="button"
+          onClick={() => void install()}
+          className="fixed bottom-20 right-4 z-40 min-h-12 rounded-2xl bg-rose-600 px-4 text-sm font-bold text-white shadow-xl md:hidden"
+        >
+          Instalar app
+        </button>
       )}
 
       <nav

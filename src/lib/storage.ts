@@ -7,7 +7,21 @@ export interface StorageAdapter {
   importData<T>(payload: string): T;
 }
 
+export const STORAGE_SCHEMA_VERSION = 1;
+export const STORAGE_SCHEMA_KEY = "chronotrack.schema";
+
+export function migrateLocalStorage(): void {
+  const schema = localStorage.getItem(STORAGE_SCHEMA_KEY);
+  if (!schema) {
+    localStorage.setItem(STORAGE_SCHEMA_KEY, String(STORAGE_SCHEMA_VERSION));
+  }
+}
+
 export class LocalStorageAdapter implements StorageAdapter {
+  constructor() {
+    migrateLocalStorage();
+  }
+
   read<T>(key: string): T | null {
     const value = localStorage.getItem(key);
     if (value === null) return null;

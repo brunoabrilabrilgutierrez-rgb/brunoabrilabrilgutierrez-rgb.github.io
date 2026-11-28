@@ -58,3 +58,9 @@
 - Fase 7: implementar favoritos, buscador y ajustes.
 - Fase 8: implementar perfil compartible.
 - Fase 9: completar PWA y caché sin conexión.
+
+## Fase 9
+
+- Verificar la instalación PWA en Android, iOS y escritorio.
+- Añadir PNG reales si se exige soporte de navegadores antiguos.
+- Completar IndexedDB si se quiere cachear más allá de localStorage.

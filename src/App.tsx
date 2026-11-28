@@ -17,6 +17,9 @@ import { BuscarPage } from "./pages/BuscarPage";
 import { AjustesPage } from "./pages/AjustesPage";
 import { PerfilPage } from "./pages/PerfilPage";
 import { PerfilCompartidoPage } from "./pages/PerfilCompartidoPage";
+import { AyudaPage } from "./pages/AyudaPage";
+import { LegalPage } from "./pages/LegalPage";
+import { ApoyaPage } from "./pages/ApoyaPage";
 
 function NotFound() {
   return (
@@ -47,15 +50,9 @@ export default function App() {
         <Route path="perfil/compartido" element={<PerfilCompartidoPage />} />
         <Route path="logros" element={<LogrosPage />} />
         <Route path="ajustes" element={<AjustesPage />} />
-        <Route path="ayuda" element={<PlaceholderPage title="Ayuda" />} />
-        <Route
-          path="legal"
-          element={<PlaceholderPage title="Legal y privacidad" />}
-        />
-        <Route
-          path="apoya"
-          element={<PlaceholderPage title="Apoya ChronoTrack" />}
-        />
+        <Route path="ayuda" element={<AyudaPage />} />
+        <Route path="legal" element={<LegalPage />} />
+        <Route path="apoya" element={<ApoyaPage />} />
         <Route path="404" element={<NotFound />} />
         <Route path="*" element={<Navigate replace to="/404" />} />
       </Route>
