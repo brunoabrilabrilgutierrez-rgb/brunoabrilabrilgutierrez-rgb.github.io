@@ -84,6 +84,15 @@ npm run serie:importar -- episodios.csv src/data/serie.json
 
 No hay backend ni analytics. El progreso y el perfil se guardarán únicamente en este dispositivo mediante el adaptador de almacenamiento local.
 
+## Configurar donaciones de PayPal
+
+Edita `src/config/support.ts` y añade tu enlace público:
+
+- PayPal.me: `https://paypal.me/TU_USUARIO`
+- Botón alojado de PayPal: `https://www.paypal.com/donate/?hosted_button_id=TU_ID`
+
+La página `/apoya` mostrará cantidades de 1, 3, 5, 10 y 20 euros, además de una cantidad personalizada.
+
 ## Instalar como PWA
 
 La aplicación se puede instalar desde navegadores compatibles mediante el botón «Instalar app». El Service Worker conserva la aplicación, los datos locales y las respuestas visitadas de PokéAPI.

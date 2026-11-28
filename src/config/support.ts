@@ -1,1 +1,5 @@
-export const supportUrl = "";
+// Configura aquí tu enlace público de PayPal.
+// Ejemplo PayPal.me: "https://paypal.me/TU_USUARIO"
+// Ejemplo botón alojado: "https://www.paypal.com/donate/?hosted_button_id=TU_ID"
+export const paypalUrl: string = "";
+export const supportUrl: string = paypalUrl;
