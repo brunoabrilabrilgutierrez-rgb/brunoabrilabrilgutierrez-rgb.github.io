@@ -10,6 +10,12 @@ const navItems = [
   { to: "/perfil", label: "Perfil", short: "Perfil" },
 ];
 
+const extraNavItems = [
+  { to: "/favoritos", label: "Favoritos" },
+  { to: "/buscar", label: "Buscar" },
+  { to: "/ajustes", label: "Ajustes" },
+];
+
 export function Layout() {
   const { theme, setTheme } = useTheme();
   const { newlyUnlocked, clearNewlyUnlocked } = useAchievements();
@@ -35,6 +41,17 @@ export function Layout() {
                 end={item.to === "/"}
                 className={({ isActive }) =>
                   `rounded-xl px-3 py-2 text-sm font-semibold transition ${isActive ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900"}`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            {extraNavItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `rounded-xl px-2 py-2 text-xs font-semibold ${isActive ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300" : "text-slate-500 dark:text-slate-400"}`
                 }
               >
                 {item.label}

@@ -12,6 +12,9 @@ import { RegionesPage } from "./pages/RegionesPage";
 import { RegionDetailPage } from "./pages/RegionDetailPage";
 import { PersonajesPage } from "./pages/PersonajesPage";
 import { PersonajeDetailPage } from "./pages/PersonajeDetailPage";
+import { FavoritosPage } from "./pages/FavoritosPage";
+import { BuscarPage } from "./pages/BuscarPage";
+import { AjustesPage } from "./pages/AjustesPage";
 
 function NotFound() {
   return (
@@ -36,18 +39,15 @@ export default function App() {
         <Route path="regiones/:id" element={<RegionDetailPage />} />
         <Route path="personajes" element={<PersonajesPage />} />
         <Route path="personajes/:id" element={<PersonajeDetailPage />} />
-        <Route
-          path="favoritos"
-          element={<PlaceholderPage title="Favoritos" />}
-        />
-        <Route path="buscar" element={<PlaceholderPage title="Buscar" />} />
+        <Route path="favoritos" element={<FavoritosPage />} />
+        <Route path="buscar" element={<BuscarPage />} />
         <Route path="perfil" element={<PlaceholderPage title="Perfil" />} />
         <Route
           path="perfil/compartido"
           element={<PlaceholderPage title="Perfil compartido" />}
         />
         <Route path="logros" element={<LogrosPage />} />
-        <Route path="ajustes" element={<PlaceholderPage title="Ajustes" />} />
+        <Route path="ajustes" element={<AjustesPage />} />
         <Route path="ayuda" element={<PlaceholderPage title="Ayuda" />} />
         <Route
           path="legal"

@@ -36,6 +36,12 @@
 - Confirmar temporadas de apariciones de personajes posteriores a Viajes definitivos.
 - Completar Pokémon principales pendientes en los personajes marcados.
 
+## Fase 7
+
+- Añadir favoritos unificados de películas y especiales.
+- Mostrar nombres oficiales de Pokémon en español dentro de los resultados globales.
+- Añadir enlaces rápidos de Favoritos y Buscar a la navegación móvil.
+
 ## Fases siguientes
 
 - Fase 2: cargar y tipar el catálogo completo de temporadas y episodios.
