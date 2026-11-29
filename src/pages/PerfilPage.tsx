@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { NavLink } from "react-router-dom";
 import serie from "../data/serie.json";
 import characters from "../data/personajes.json";
 import regions from "../data/regiones.json";
@@ -9,12 +10,23 @@ import { useProfile } from "../hooks/useProfile";
 import { useProgress } from "../hooks/useProgress";
 import { useAchievements } from "../hooks/useAchievements";
 import {
+  getCompletedSeasonCount,
   formatDuration,
+  getEpisodeSeenDates,
   getProgressPercentage,
+  getRecentEpisodes,
   getSeenEpisodeCount,
   getStreak,
+  getViewedMinutes,
 } from "../lib/progreso";
 import { encodeSharedProfile } from "../lib/profileShare";
+import {
+  achievements,
+  animeAchievementRegions,
+  regionAchievementId,
+} from "../lib/logros";
+import { useTcgCollection } from "../hooks/useTcgCollection";
+import { getTcgCollectionStats } from "../store/tcg";
 
 const avatars = [
   ["E", "#e11d48"],
@@ -32,30 +44,36 @@ const bannerClasses: Record<string, string> = {
   noche: "from-indigo-950 via-slate-900 to-violet-700",
 };
 
+const sharedStatLabels: Record<string, string> = {
+  hours: "Horas vistas",
+  episodes: "Episodios vistos",
+  percentage: "Progreso",
+  streak: "Racha actual",
+  favoritePokemon: "Pokémon favorito",
+  team: "Equipo",
+  favoriteCharacter: "Personaje favorito",
+  favoriteRegion: "Región favorita",
+  favoriteSeason: "Temporada favorita",
+  achievements: "Logros destacados",
+  completedRegions: "Regiones completadas",
+  completedSeasons: "Temporadas completadas",
+};
+
 export function PerfilPage() {
   const [profile, setProfile] = useProfile();
   const [progress] = useProgress();
   const { state } = useAchievements();
+  const [tcgProgress] = useTcgCollection();
+  const tcgStats = getTcgCollectionStats(tcgProgress);
   const catalog = serie as CatalogoSerie;
   const [message, setMessage] = useState("");
+  const [shareUrl, setShareUrl] = useState("");
   const seen = getSeenEpisodeCount(catalog, progress);
   const percentage = getProgressPercentage(catalog, progress);
-  const viewedMinutes = catalog.temporadas.reduce(
-    (total, season) =>
-      total +
-      season.episodios.reduce(
-        (sum, episode) =>
-          sum +
-          (progress.episodes[episode.id]?.seenAt
-            ? episode.duracion || season.duracionMedia
-            : 0),
-        0,
-      ),
-    0,
-  );
-  const seenDates = Object.values(progress.episodes)
-    .map((episode) => episode.seenAt)
-    .filter((date): date is string => Boolean(date));
+  const viewedMinutes = getViewedMinutes(catalog, progress);
+  const completedSeasons = getCompletedSeasonCount(catalog, progress);
+  const seenDates = getEpisodeSeenDates(catalog, progress);
+  const recentEpisodes = getRecentEpisodes(catalog, progress, 3);
   const streak = getStreak(seenDates);
 
   const stats: Record<string, string | number> = {
@@ -80,13 +98,35 @@ export function PerfilPage() {
     completedRegions: Object.keys(state.unlockedAt).filter((id) =>
       id.startsWith("region-"),
     ).length,
+    completedSeasons,
   };
+  const totalEpisodes = catalog.temporadas.reduce(
+    (total, season) => total + season.episodios.length,
+    0,
+  );
+  const animeAchievementIds = new Set([
+    ...achievements.map((achievement) => achievement.id),
+    ...animeAchievementRegions.map(regionAchievementId),
+  ]);
+  const animeAchievementCount = Object.keys(state.unlockedAt).filter((id) =>
+    animeAchievementIds.has(id),
+  ).length;
 
-  const generateShareLink = () => {
+  const generateShareLink = async () => {
     const data = encodeSharedProfile(profile, stats);
     const url = `${window.location.origin}${window.location.pathname}${window.location.search}#/perfil/compartido#datos=${encodeURIComponent(data)}`;
-    void navigator.clipboard?.writeText(url);
-    setMessage("Enlace listo y copiado si el navegador lo permite.");
+    setShareUrl(url);
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("El navegador no permite copiar al portapapeles.");
+      }
+      await navigator.clipboard.writeText(url);
+      setMessage("Enlace copiado.");
+    } catch {
+      setMessage(
+        "No se pudo copiar automáticamente. Copia el enlace del campo.",
+      );
+    }
   };
 
   const downloadCard = () => {
@@ -118,11 +158,7 @@ export function PerfilPage() {
     let y = 260;
     for (const [key, value] of Object.entries(stats)) {
       if (!profile.visibility[key as keyof typeof profile.visibility]) continue;
-      context.fillText(
-        `${key === "hours" ? "Horas" : key === "episodes" ? "Episodios" : key === "percentage" ? "Progreso" : "Racha"}: ${value}`,
-        70,
-        y,
-      );
+      context.fillText(`${sharedStatLabels[key] ?? key}: ${value}`, 70, y);
       y += 48;
     }
     const link = canvas.toDataURL("image/png");
@@ -144,12 +180,103 @@ export function PerfilPage() {
     ["favoriteSeason", "Temporada favorita"],
     ["achievements", "Logros destacados"],
     ["completedRegions", "Regiones completadas"],
+    ["completedSeasons", "Temporadas completadas"],
     ["biography", "Biografía"],
   ];
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <h1 className="text-3xl font-black">Perfil de entrenador</h1>
+      <section className="mt-6 rounded-3xl border border-rose-900/60 bg-gradient-to-br from-slate-950 via-rose-950 to-violet-950 p-5 text-white sm:p-6">
+        <p className="text-sm font-bold uppercase tracking-widest text-rose-300">
+          Aventura anime
+        </p>
+        <h2 className="mt-1 text-xl font-black">Progreso y logros del anime</h2>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            ["Episodios vistos", `${seen}/${totalEpisodes}`],
+            ["Progreso", `${percentage}%`],
+            ["Temporadas completadas", completedSeasons],
+            ["Logros del anime", animeAchievementCount],
+          ].map(([label, value]) => (
+            <div
+              key={label}
+              className="rounded-xl border border-white/10 bg-white/5 p-3"
+            >
+              <p className="text-xs text-rose-200/70">{label}</p>
+              <p className="mt-1 font-black text-white">{value}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 border-t border-white/10 pt-4">
+          <h3 className="text-sm font-bold text-rose-200">
+            Actividad reciente
+          </h3>
+          {recentEpisodes.length === 0 ? (
+            <p className="mt-2 text-sm text-rose-100/70">
+              Aún no hay episodios vistos.
+            </p>
+          ) : (
+            <ul className="mt-2 space-y-2">
+              {recentEpisodes.map(({ episode, season, seenAt }) => (
+                <li
+                  key={episode.id}
+                  className="flex items-start justify-between gap-3 text-sm"
+                >
+                  <span>
+                    {episode.titulo} · T{season.numero} · {season.region}
+                  </span>
+                  <time
+                    className="shrink-0 text-xs text-rose-100/70"
+                    dateTime={seenAt}
+                  >
+                    {new Date(seenAt).toLocaleDateString("es-ES")}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+      <section className="mt-6 rounded-3xl border border-cyan-900/60 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 p-5 text-white sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-widest text-cyan-300">
+              Aventura TCG
+            </p>
+            <h2 className="mt-1 text-xl font-black">
+              Progreso de mi colección
+            </h2>
+          </div>
+          <NavLink
+            to="/colecciones"
+            className="min-h-11 rounded-xl bg-cyan-500 px-4 py-3 text-sm font-black text-slate-950"
+          >
+            Ver colecciones
+          </NavLink>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            ["Cartas conseguidas", tcgStats.totalCopies],
+            ["Versiones distintas", tcgStats.distinctCards],
+            ["Colecciones iniciadas", tcgStats.initiatedSets],
+            ["Añadida recientemente", tcgStats.latestCards[0]?.cardName ?? "—"],
+            ["Versiones en deseos", Object.keys(tcgProgress.wishlist).length],
+          ].map(([label, value]) => (
+            <div
+              key={label}
+              className="rounded-xl border border-white/10 bg-white/5 p-3"
+            >
+              <p className="text-xs text-slate-400">{label}</p>
+              <p className="mt-1 font-black text-cyan-100">{value}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-slate-400">
+          Guardado localmente en este dispositivo; la sincronización entre
+          dispositivos aún no está configurada.
+        </p>
+      </section>
       <div className="mt-6 grid gap-6 lg:grid-cols-[320px_1fr]">
         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
           <div
@@ -404,7 +531,7 @@ export function PerfilPage() {
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               <button
                 type="button"
-                onClick={generateShareLink}
+                onClick={() => void generateShareLink()}
                 className="min-h-12 rounded-xl bg-rose-600 px-5 font-bold text-white"
               >
                 Copiar enlace
@@ -417,6 +544,17 @@ export function PerfilPage() {
                 Descargar imagen
               </button>
             </div>
+            {shareUrl && (
+              <label className="mt-3 block text-sm">
+                Enlace de perfil
+                <input
+                  readOnly
+                  value={shareUrl}
+                  onFocus={(event) => event.currentTarget.select()}
+                  className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs dark:border-slate-700 dark:bg-slate-950"
+                />
+              </label>
+            )}
             {message && (
               <p role="status" className="mt-3 text-sm text-slate-500">
                 {message}

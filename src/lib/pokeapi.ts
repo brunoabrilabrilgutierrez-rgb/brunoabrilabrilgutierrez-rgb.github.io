@@ -43,6 +43,11 @@ interface SpeciesDetail {
   varieties: { is_default: boolean; pokemon: { name: string } }[];
 }
 
+export interface EvolutionPokemon {
+  id: number;
+  name: string;
+}
+
 const CACHE_KEY = "chronotrack.pokeapi.summary.";
 
 function cacheKey(id: number) {
@@ -78,12 +83,21 @@ export async function fetchPokemonList(): Promise<
   { name: string; url: string; id: number }[]
 > {
   const cacheKey = "chronotrack.pokeapi.list";
-  const cached = localStorage.getItem(cacheKey);
+  let cached: string | null = null;
+  try {
+    cached = localStorage.getItem(cacheKey);
+  } catch {
+    // The catalog can still be fetched when browser storage is unavailable.
+  }
   if (cached) {
     try {
       return JSON.parse(cached) as { name: string; url: string; id: number }[];
     } catch {
-      localStorage.removeItem(cacheKey);
+      try {
+        localStorage.removeItem(cacheKey);
+      } catch {
+        // A bad cache entry is ignored; the network response remains usable.
+      }
     }
   }
   const data = (await fetchWithCache(
@@ -93,7 +107,11 @@ export async function fetchPokemonList(): Promise<
     ...item,
     id: Number(item.url.split("/").filter(Boolean).at(-1)),
   }));
-  localStorage.setItem(cacheKey, JSON.stringify(list));
+  try {
+    localStorage.setItem(cacheKey, JSON.stringify(list));
+  } catch {
+    // The fetched catalog remains usable if browser storage is full.
+  }
   return list;
 }
 
@@ -173,7 +191,7 @@ export async function fetchPokemonSummary(
 
 export async function fetchPokemonDetail(id: number): Promise<
   PokemonSummary & {
-    evolutionNames: string[];
+    evolutionStages: EvolutionPokemon[][];
     weaknesses: string[];
     resistances: string[];
   }
@@ -184,20 +202,22 @@ export async function fetchPokemonDetail(id: number): Promise<
   const species = (await fetchWithCache(detail.species.url)) as SpeciesDetail;
   const summary = await fetchPokemonSummary(detail.name, detailUrl(detail.id));
 
-  let evolutionNames = [summary.spanishName];
+  let evolutionStages: EvolutionPokemon[][] = [
+    [{ id: summary.id, name: summary.spanishName }],
+  ];
   try {
     const chain = (await fetchWithCache(species.evolution_chain.url)) as {
       chain: EvolutionNode;
     };
-    evolutionNames = flattenEvolution(chain.chain);
+    evolutionStages = await loadEvolutionStages(chain.chain, summary);
   } catch {
-    // Se mantiene el nombre español del Pokémon si falla la cadena evolutiva.
+    // Se mantiene el Pokémon actual si falla la cadena evolutiva.
   }
 
   const relations = calculateTypeRelations(summary.types);
   return {
     ...summary,
-    evolutionNames,
+    evolutionStages,
     weaknesses: relations.weaknesses,
     resistances: relations.resistances,
   };
@@ -208,15 +228,46 @@ function detailUrl(id: number) {
 }
 
 interface EvolutionNode {
-  species: { name: string };
+  species: { name: string; url: string };
   evolves_to: EvolutionNode[];
 }
 
-function flattenEvolution(node: EvolutionNode): string[] {
-  return [
-    node.species.name.replaceAll("-", " "),
-    ...node.evolves_to.flatMap(flattenEvolution),
-  ];
+async function loadEvolutionStages(
+  root: EvolutionNode,
+  currentPokemon: PokemonSummary,
+): Promise<EvolutionPokemon[][]> {
+  const stages: EvolutionNode[][] = [];
+  let currentStage = [root];
+
+  while (currentStage.length > 0) {
+    stages.push(currentStage);
+    currentStage = currentStage.flatMap((node) => node.evolves_to);
+  }
+
+  return Promise.all(
+    stages.map((stage) =>
+      Promise.all(
+        stage.map(async (node) => {
+          const id = Number(node.species.url.split("/").filter(Boolean).at(-1));
+          const name =
+            node.species.name === currentPokemon.name
+              ? currentPokemon.spanishName
+              : await fetchWithCache(node.species.url)
+                  .then(
+                    (data: SpeciesDetail) =>
+                      data.names.find((item) => item.language.name === "es")
+                        ?.name,
+                  )
+                  .catch(() => undefined);
+
+          return {
+            id,
+            name: name ?? node.species.name.replaceAll("-", " "),
+          };
+        }),
+      ),
+    ),
+  );
 }
 
 const typeChart: Record<string, { strong: string[]; weak: string[] }> = {

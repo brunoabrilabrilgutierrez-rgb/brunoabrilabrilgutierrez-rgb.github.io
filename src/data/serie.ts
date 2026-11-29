@@ -27,15 +27,19 @@ export interface TemporadaSerie {
 export interface PeliculaSerie {
   id: string;
   titulo: string;
-  tituloEs: string;
-  tituloLatino: string;
-  tituloEn: string;
+  tituloEs?: string;
+  tituloLatino?: string;
+  tituloEn?: string;
   ano: number;
   duracion: number;
   duracionPendiente?: boolean;
   posicionRecomendada: string;
   temporadaDespues: number | null;
   pendiente: boolean;
+}
+
+export function getMovieTitle(movie: PeliculaSerie): string {
+  return movie.tituloEs ?? movie.tituloLatino ?? movie.tituloEn ?? movie.titulo;
 }
 
 export interface EspecialSerie {

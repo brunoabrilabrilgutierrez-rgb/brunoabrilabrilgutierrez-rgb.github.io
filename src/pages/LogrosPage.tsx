@@ -4,26 +4,15 @@ import type { CatalogoSerie } from "../data/serie";
 import { useAchievements } from "../hooks/useAchievements";
 import { useProgress } from "../hooks/useProgress";
 import {
+  animeAchievementRegions,
   achievements,
+  getAchievementTarget,
   getRegionProgress,
   regionAchievementId,
 } from "../lib/logros";
 import { storage } from "../lib/storage";
 import type { ProfileData } from "../store/perfil";
 import { defaultProfile } from "../store/perfil";
-
-const regions = [
-  "Kanto",
-  "Johto",
-  "Hoenn",
-  "Sinnoh",
-  "Teselia",
-  "Kalos",
-  "Alola",
-  "Galar",
-  "Paldea",
-  "Hisui",
-];
 
 export function LogrosPage() {
   const catalog = serie as CatalogoSerie;
@@ -52,10 +41,10 @@ export function LogrosPage() {
       title: achievement.title,
       condition: achievement.condition,
       value: achievement.getValue(catalog, progress),
-      target: achievement.target,
+      target: getAchievementTarget(achievement, catalog),
       reward: achievement.titleReward,
     })),
-    ...regions.map((region) => ({
+    ...animeAchievementRegions.map((region) => ({
       id: regionAchievementId(region),
       title: `Maestro de ${region}`,
       condition: `Completar todas las temporadas asociadas a ${region}`,

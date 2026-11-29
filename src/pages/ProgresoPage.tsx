@@ -3,11 +3,15 @@ import serie from "../data/serie.json";
 import type { CatalogoSerie } from "../data/serie";
 import { useProgress } from "../hooks/useProgress";
 import {
+  getCompletedSeasonCount,
   formatDuration,
+  getEpisodeSeenDates,
   getProgressPercentage,
   getRemainingMinutes,
   getSeenEpisodeCount,
   getStreak,
+  getViewedMinutes,
+  isValidSeenAt,
 } from "../lib/progreso";
 import { storage } from "../lib/storage";
 
@@ -19,11 +23,8 @@ export function ProgresoPage() {
   const percentage = getProgressPercentage(catalogo, progress);
   const remaining = getRemainingMinutes(catalogo, progress);
   const seenDates = useMemo(
-    () =>
-      Object.values(progress.episodes)
-        .map((episode) => episode.seenAt)
-        .filter((value): value is string => Boolean(value)),
-    [progress],
+    () => getEpisodeSeenDates(catalogo, progress),
+    [catalogo, progress],
   );
   const weeklySeen = useMemo(() => {
     const counts = new Map<string, number>();
@@ -41,28 +42,8 @@ export function ProgresoPage() {
       .map(([, count]) => count);
   }, [seenDates]);
   const streak = getStreak(seenDates);
-  const viewedMinutes = useMemo(
-    () =>
-      catalogo.temporadas.reduce(
-        (total, season) =>
-          total +
-          season.episodios.reduce(
-            (minutes, episode) =>
-              minutes +
-              (progress.episodes[episode.id]?.seenAt
-                ? episode.duracion || season.duracionMedia
-                : 0),
-            0,
-          ),
-        0,
-      ),
-    [catalogo, progress],
-  );
-  const completedSeasons = catalogo.temporadas.filter((season) =>
-    season.episodios.every((episode) =>
-      Boolean(progress.episodes[episode.id]?.seenAt),
-    ),
-  ).length;
+  const viewedMinutes = getViewedMinutes(catalogo, progress);
+  const completedSeasons = getCompletedSeasonCount(catalogo, progress);
   const marathonEpisodes = progress.dailyEpisodes;
   const estimatedDays =
     marathonEpisodes > 0
@@ -71,7 +52,8 @@ export function ProgresoPage() {
             (count, season) =>
               count +
               season.episodios.filter(
-                (episode) => !progress.episodes[episode.id]?.seenAt,
+                (episode) =>
+                  !isValidSeenAt(progress.episodes[episode.id]?.seenAt),
               ).length,
             0,
           ) / marathonEpisodes,
@@ -106,14 +88,14 @@ export function ProgresoPage() {
 
   const toggleMovie = (id: string) => {
     const movies = { ...progress.movies };
-    if (movies[id]) delete movies[id];
+    if (isValidSeenAt(movies[id]?.seenAt)) delete movies[id];
     else movies[id] = { seenAt: new Date().toISOString() };
     setProgress({ ...progress, movies });
   };
 
   const toggleSpecial = (id: string) => {
     const specials = { ...progress.specials };
-    if (specials[id]) delete specials[id];
+    if (isValidSeenAt(specials[id]?.seenAt)) delete specials[id];
     else specials[id] = { seenAt: new Date().toISOString() };
     setProgress({ ...progress, specials });
   };
@@ -264,9 +246,9 @@ export function ProgresoPage() {
               key={movie.id}
               type="button"
               onClick={() => toggleMovie(movie.id)}
-              className={`min-h-12 rounded-xl border px-4 text-left text-sm font-bold ${progress.movies[movie.id] ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/30" : "border-slate-300 dark:border-slate-700"}`}
+              className={`min-h-12 rounded-xl border px-4 text-left text-sm font-bold ${isValidSeenAt(progress.movies[movie.id]?.seenAt) ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/30" : "border-slate-300 dark:border-slate-700"}`}
             >
-              {progress.movies[movie.id] ? "✓ " : ""}
+              {isValidSeenAt(progress.movies[movie.id]?.seenAt) ? "✓ " : ""}
               {movie.titulo}
               {(movie.pendiente || movie.duracionPendiente) &&
                 " · dato pendiente de revisar"}
@@ -277,9 +259,9 @@ export function ProgresoPage() {
               key={special.id}
               type="button"
               onClick={() => toggleSpecial(special.id)}
-              className={`min-h-12 rounded-xl border px-4 text-left text-sm font-bold ${progress.specials[special.id] ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/30" : "border-slate-300 dark:border-slate-700"}`}
+              className={`min-h-12 rounded-xl border px-4 text-left text-sm font-bold ${isValidSeenAt(progress.specials[special.id]?.seenAt) ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/30" : "border-slate-300 dark:border-slate-700"}`}
             >
-              {progress.specials[special.id] ? "✓ " : ""}
+              {isValidSeenAt(progress.specials[special.id]?.seenAt) ? "✓ " : ""}
               {special.titulo}
               {special.pendiente && " · dato pendiente de revisar"}
             </button>

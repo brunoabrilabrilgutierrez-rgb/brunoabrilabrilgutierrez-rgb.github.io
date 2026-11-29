@@ -6,10 +6,10 @@ import serie from "../data/serie.json";
 import type { CharacterData } from "../data/personajes";
 import type { RegionData } from "../data/regiones";
 import type { CatalogoSerie } from "../data/serie";
-import type { PokedexProgress } from "../store/pokedex";
-import type { WorldFavorites } from "../store/world";
-import { storage } from "../lib/storage";
+import { usePokedexProgress } from "../hooks/usePokedex";
+import { useWorldFavorites } from "../hooks/useWorldFavorites";
 import { useProgress } from "../hooks/useProgress";
+import { isValidSeenAt } from "../lib/progreso";
 
 type Tab = "pokemon" | "personajes" | "regiones" | "episodios";
 
@@ -17,14 +17,12 @@ export function FavoritosPage() {
   const [tab, setTab] = useState<Tab>("pokemon");
   const catalog = serie as CatalogoSerie;
   const [progress] = useProgress();
-  const pokedex = storage.read<PokedexProgress>("chronotrack.pokedex");
-  const world = storage.read<WorldFavorites>("chronotrack.world-favorites");
+  const [pokedex] = usePokedexProgress();
+  const [world] = useWorldFavorites();
 
-  const favoriteIds = pokedex
-    ? Object.entries(pokedex.favorites)
-        .filter(([, value]) => value)
-        .map(([id]) => Number(id))
-    : [];
+  const favoriteIds = Object.entries(pokedex.favorites)
+    .filter(([, value]) => value)
+    .map(([id]) => Number(id));
   const favoriteCharacters = (characters as CharacterData[]).filter(
     (character) => world?.characters[character.id],
   );
@@ -35,7 +33,7 @@ export function FavoritosPage() {
     season.episodios.filter(
       (episode) =>
         progress.episodes[episode.id]?.favorite &&
-        progress.episodes[episode.id]?.seenAt,
+        isValidSeenAt(progress.episodes[episode.id]?.seenAt),
     ),
   );
 

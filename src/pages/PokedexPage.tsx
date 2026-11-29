@@ -40,9 +40,9 @@ export function PokedexPage() {
     [],
   );
   const [pokemon, setPokemon] = useState<PokemonSummary[]>([]);
-  const [visibleCount, setVisibleCount] = useState(60);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [search, setSearch] = useState("");
   const [type, setType] = useState("");
   const [generation, setGeneration] = useState("");
@@ -56,7 +56,6 @@ export function PokedexPage() {
       .then(async (items) => {
         if (!active) return;
         setList(items);
-        setLoading(true);
         const first = await Promise.all(
           items
             .slice(0, 60)
@@ -79,33 +78,28 @@ export function PokedexPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [loadAttempt]);
 
-  useEffect(() => {
-    if (visibleCount <= pokemon.length || loading) return;
-    let active = true;
-    Promise.all(
-      list
-        .slice(pokemon.length, visibleCount)
-        .map((item) => fetchPokemonSummary(item.name, item.url)),
-    )
-      .then((items) => {
-        if (active) setPokemon((current) => [...current, ...items]);
-      })
-      .catch((reason) =>
-        setError(
-          reason instanceof Error
-            ? `${reason.message}. Comprueba tu conexión e inténtalo de nuevo.`
-            : "No se pudieron cargar más Pokémon.",
-        ),
-      )
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [list, loading, pokemon.length, visibleCount]);
+  const loadMore = async () => {
+    if (loading) return;
+    setLoading(true);
+    setError("");
+    try {
+      const next = list.slice(pokemon.length, pokemon.length + 60);
+      const items = await Promise.all(
+        next.map((item) => fetchPokemonSummary(item.name, item.url)),
+      );
+      setPokemon((current) => [...current, ...items]);
+    } catch (reason) {
+      setError(
+        reason instanceof Error
+          ? `${reason.message}. Comprueba tu conexión e inténtalo de nuevo.`
+          : "No se pudieron cargar más Pokémon.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const filtered = useMemo(() => {
     const items = pokemon.filter((item) => {
@@ -244,6 +238,19 @@ export function PokedexPage() {
           className="mt-6 rounded-2xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800 dark:bg-rose-950/30 dark:text-rose-200"
         >
           {error}
+          {list.length === 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setError("");
+                setLoading(true);
+                setLoadAttempt((attempt) => attempt + 1);
+              }}
+              className="ml-3 font-bold underline"
+            >
+              Reintentar
+            </button>
+          )}
         </div>
       )}
 
@@ -314,17 +321,14 @@ export function PokedexPage() {
         ))}
       </div>
 
-      {pokemon.length < list.length && (
+      {pokemon.length < list.length && list.length > 0 && (
         <button
           type="button"
-          onClick={() => {
-            setLoading(true);
-            setVisibleCount((count) => count + 60);
-          }}
+          onClick={() => void loadMore()}
           disabled={loading}
           className="mx-auto mt-6 flex min-h-12 rounded-xl bg-rose-600 px-6 items-center font-bold text-white disabled:opacity-60"
         >
-          {loading ? "Cargando…" : "Cargar más"}
+          {loading ? "Cargando…" : error ? "Reintentar carga" : "Cargar más"}
         </button>
       )}
     </section>

@@ -1,7 +1,16 @@
 import type { CatalogoSerie } from "../data/serie";
 import type { AchievementProgressState } from "../store/logros";
 import type { ProgressData } from "../store/progreso";
-import { getSeenEpisodeCount, getStreak, getSeasonProgress } from "./progreso";
+import {
+  getSeenEpisodeCount,
+  getEpisodeSeenDates,
+  getSeenMovieCount,
+  getSeenSpecialCount,
+  getStreak,
+  getSeasonProgress,
+  getViewedMinutes,
+  isValidSeenAt,
+} from "./progreso";
 
 export interface AchievementDefinition {
   id: string;
@@ -12,7 +21,7 @@ export interface AchievementDefinition {
   getValue: (catalog: CatalogoSerie, progress: ProgressData) => number;
 }
 
-const regionNames = [
+export const animeAchievementRegions = [
   "Kanto",
   "Johto",
   "Hoenn",
@@ -34,27 +43,13 @@ function seasonCompleteCount(
   ).length;
 }
 
-function viewedMinutes(catalog: CatalogoSerie, progress: ProgressData): number {
-  return catalog.temporadas.reduce(
-    (total, season) =>
-      total +
-      season.episodios.reduce(
-        (minutes, episode) =>
-          minutes +
-          (progress.episodes[episode.id]?.seenAt
-            ? episode.duracion || season.duracionMedia
-            : 0),
-        0,
-      ),
-    0,
-  );
-}
-
-function marathonEpisodes(progress: ProgressData): number {
+function marathonEpisodes(
+  catalog: CatalogoSerie,
+  progress: ProgressData,
+): number {
   const counts = new Map<string, number>();
-  for (const entry of Object.values(progress.episodes)) {
-    if (!entry.seenAt) continue;
-    const date = new Date(entry.seenAt).toISOString().slice(0, 10);
+  for (const seenAt of getEpisodeSeenDates(catalog, progress)) {
+    const date = new Date(seenAt).toISOString().slice(0, 10);
     counts.set(date, (counts.get(date) ?? 0) + 1);
   }
   return Math.max(0, ...counts.values());
@@ -141,23 +136,23 @@ export const achievements: AchievementDefinition[] = [
     id: "peliculas",
     title: "Cine Pokémon",
     condition: "Ver todas las películas",
-    target: 25,
-    getValue: (_catalog, progress) => Object.keys(progress.movies).length,
+    target: 0,
+    getValue: getSeenMovieCount,
   },
   {
     id: "cinco-peliculas",
     title: "Cinco sesiones de cine",
     condition: "Ver 5 películas",
     target: 5,
-    getValue: (_catalog, progress) => Object.keys(progress.movies).length,
+    getValue: getSeenMovieCount,
   },
   {
     id: "especiales",
     title: "Explorador de especiales",
     condition: "Ver todos los especiales",
     titleReward: "Explorador",
-    target: 3,
-    getValue: (_catalog, progress) => Object.keys(progress.specials).length,
+    target: 0,
+    getValue: getSeenSpecialCount,
   },
   {
     id: "racha-7",
@@ -165,10 +160,8 @@ export const achievements: AchievementDefinition[] = [
     condition: "Mantener una racha de 7 días",
     titleReward: "Constante",
     target: 7,
-    getValue: (_catalog, progress) => {
-      const dates = Object.values(progress.episodes)
-        .map((episode) => episode.seenAt)
-        .filter((date): date is string => Boolean(date));
+    getValue: (catalog, progress) => {
+      const dates = getEpisodeSeenDates(catalog, progress);
       return getStreak(dates).best;
     },
   },
@@ -178,10 +171,8 @@ export const achievements: AchievementDefinition[] = [
     condition: "Mantener una racha de 30 días",
     titleReward: "Habitante del anime",
     target: 30,
-    getValue: (_catalog, progress) => {
-      const dates = Object.values(progress.episodes)
-        .map((episode) => episode.seenAt)
-        .filter((date): date is string => Boolean(date));
+    getValue: (catalog, progress) => {
+      const dates = getEpisodeSeenDates(catalog, progress);
       return getStreak(dates).best;
     },
   },
@@ -190,7 +181,7 @@ export const achievements: AchievementDefinition[] = [
     title: "Veinticuatro horas de viaje",
     condition: "Acumular 24 horas vistas",
     target: 1440,
-    getValue: (catalog, progress) => viewedMinutes(catalog, progress),
+    getValue: getViewedMinutes,
   },
   {
     id: "100-horas",
@@ -198,7 +189,7 @@ export const achievements: AchievementDefinition[] = [
     condition: "Acumular 100 horas vistas",
     titleReward: "Entrenador constante",
     target: 6000,
-    getValue: (catalog, progress) => viewedMinutes(catalog, progress),
+    getValue: getViewedMinutes,
   },
   {
     id: "maraton-10",
@@ -206,17 +197,38 @@ export const achievements: AchievementDefinition[] = [
     condition: "Ver 10 episodios en un día",
     titleReward: "Maratonista",
     target: 10,
-    getValue: (_catalog, progress) => marathonEpisodes(progress),
+    getValue: (catalog, progress) => marathonEpisodes(catalog, progress),
   },
   {
     id: "serie-completa",
     title: "Maestro Pokémon",
     condition: "Completar todos los episodios",
     titleReward: "Maestro Pokémon",
-    target: 1386,
+    target: 0,
     getValue: (catalog, progress) => getSeenEpisodeCount(catalog, progress),
   },
 ];
+
+export function getAchievementTarget(
+  achievement: AchievementDefinition,
+  catalog: CatalogoSerie,
+): number {
+  switch (achievement.id) {
+    case "peliculas":
+      return catalog.peliculas.length;
+    case "especiales":
+      return catalog.especiales.length;
+    case "todas-temporadas":
+      return catalog.temporadas.length;
+    case "serie-completa":
+      return catalog.temporadas.reduce(
+        (total, season) => total + season.episodios.length,
+        0,
+      );
+    default:
+      return achievement.target;
+  }
+}
 
 export function regionAchievementId(region: string): string {
   return `region-${region.toLocaleLowerCase("es")}`;
@@ -226,7 +238,7 @@ export function getRegionCompletedCount(
   catalog: CatalogoSerie,
   progress: ProgressData,
 ): number {
-  return regionNames.filter((region) => {
+  return animeAchievementRegions.filter((region) => {
     const seasons = catalog.temporadas.filter(
       (season) => season.region === region,
     );
@@ -250,7 +262,7 @@ export function getRegionProgress(
     (total, season) =>
       total +
       season.episodios.filter((episode) =>
-        Boolean(progress.episodes[episode.id]?.seenAt),
+        isValidSeenAt(progress.episodes[episode.id]?.seenAt),
       ).length,
     0,
   );
@@ -271,16 +283,18 @@ export function getAchievementStates(
   const newlyUnlocked: AchievementDefinition[] = [];
 
   for (const achievement of achievements) {
+    const target = getAchievementTarget(achievement, catalog);
     if (
+      target > 0 &&
       !unlockedAt[achievement.id] &&
-      achievement.getValue(catalog, progress) >= achievement.target
+      achievement.getValue(catalog, progress) >= target
     ) {
       unlockedAt[achievement.id] = now.toISOString();
       newlyUnlocked.push(achievement);
     }
   }
 
-  for (const region of regionNames) {
+  for (const region of animeAchievementRegions) {
     const id = regionAchievementId(region);
     if (
       !unlockedAt[id] &&

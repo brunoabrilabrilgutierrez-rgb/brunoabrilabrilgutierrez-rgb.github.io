@@ -48,6 +48,24 @@ export function AjustesPage() {
     }
   };
 
+  const importTcgCatalog = async (file?: File) => {
+    if (!file) return;
+    try {
+      const { saveImportedTcgCatalog } = await import("../lib/tcg");
+      const catalog = saveImportedTcgCatalog(JSON.parse(await file.text()));
+      setMessage(
+        `Catálogo TCG importado en este dispositivo: ${catalog.sets.length} colecciones y ${catalog.cards.length} cartas.`,
+      );
+      window.location.reload();
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "No se pudo importar el catálogo TCG.",
+      );
+    }
+  };
+
   const clearData = () => {
     if (!confirmClear) {
       setConfirmClear(true);
@@ -214,8 +232,9 @@ export function AjustesPage() {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <h2 className="font-black">Copia de seguridad</h2>
           <p className="mt-2 text-sm text-slate-500">
-            Exporta todos los datos locales o restaura una copia compatible. Los
-            datos no salen automáticamente de este dispositivo.
+            Exporta todos tus datos locales, incluidas las cartas que tienes y
+            la lista de deseos. Importa el archivo en otro dispositivo para
+            restaurar tus datos; no se sincronizan automáticamente.
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <button
@@ -235,6 +254,35 @@ export function AjustesPage() {
               />
             </label>
           </div>
+        </div>
+
+        <div className="rounded-2xl border border-cyan-900/50 bg-white p-5 dark:bg-slate-900">
+          <h2 className="font-black">Importar catálogo de cartas TCG</h2>
+          <p className="mt-2 text-sm text-slate-500">
+            Importa un JSON ChronoTrack TCG v1 con colecciones, cartas y
+            variantes documentadas. Se combina por identificador con los datos
+            de TCGdex y queda solo en este dispositivo; no cambia el catálogo de
+            otros usuarios ni del sitio publicado.
+          </p>
+          <p className="mt-2 text-xs text-slate-500">
+            Una nueva importación reemplaza el catálogo importado anterior.
+          </p>
+          <label className="mt-4 flex min-h-12 cursor-pointer items-center justify-center rounded-xl border border-cyan-700 px-5 font-bold text-cyan-800 dark:text-cyan-200">
+            Elegir JSON de catálogo
+            <input
+              type="file"
+              accept="application/json,.json"
+              className="sr-only"
+              onChange={(event) =>
+                void importTcgCatalog(event.target.files?.[0])
+              }
+            />
+          </label>
+          <p className="mt-2 text-xs text-slate-500">
+            Raíz:{" "}
+            {'{ format: "chronotrack-tcg", version: 1, sets: [], cards: [] }'}.
+            No se aceptan variantes sin etiqueta y fuente.
+          </p>
         </div>
 
         <div className="rounded-2xl border border-rose-200 bg-white p-5 dark:border-rose-950 dark:bg-slate-900">

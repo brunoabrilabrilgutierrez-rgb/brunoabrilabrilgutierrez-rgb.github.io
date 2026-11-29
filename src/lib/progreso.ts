@@ -5,6 +5,10 @@ import type {
 } from "../data/serie";
 import type { ProgressData } from "../store/progreso";
 
+export function isValidSeenAt(value: unknown): value is string {
+  return typeof value === "string" && Number.isFinite(Date.parse(value));
+}
+
 export function markThroughEpisode(
   catalog: CatalogoSerie,
   progress: ProgressData,
@@ -47,10 +51,58 @@ export function getSeenEpisodeCount(
     (count, season) =>
       count +
       season.episodios.filter((episode) =>
-        Boolean(progress.episodes[episode.id]?.seenAt),
+        isValidSeenAt(progress.episodes[episode.id]?.seenAt),
       ).length,
     0,
   );
+}
+
+export function getEpisodeSeenDates(
+  catalog: CatalogoSerie,
+  progress: ProgressData,
+): string[] {
+  return catalog.temporadas.flatMap((season) =>
+    season.episodios.flatMap((episode) => {
+      const seenAt = progress.episodes[episode.id]?.seenAt;
+      return isValidSeenAt(seenAt) ? [seenAt] : [];
+    }),
+  );
+}
+
+export function getRecentEpisodes(
+  catalog: CatalogoSerie,
+  progress: ProgressData,
+  limit = 5,
+): { episode: EpisodioSerie; season: TemporadaSerie; seenAt: string }[] {
+  return catalog.temporadas
+    .flatMap((season) =>
+      season.episodios.flatMap((episode) => {
+        const seenAt = progress.episodes[episode.id]?.seenAt;
+        return isValidSeenAt(seenAt) ? [{ episode, season, seenAt }] : [];
+      }),
+    )
+    .sort(
+      (first, second) => Date.parse(second.seenAt) - Date.parse(first.seenAt),
+    )
+    .slice(0, Math.max(0, Math.floor(limit)));
+}
+
+export function getSeenMovieCount(
+  catalog: CatalogoSerie,
+  progress: ProgressData,
+): number {
+  return catalog.peliculas.filter((movie) =>
+    isValidSeenAt(progress.movies[movie.id]?.seenAt),
+  ).length;
+}
+
+export function getSeenSpecialCount(
+  catalog: CatalogoSerie,
+  progress: ProgressData,
+): number {
+  return catalog.especiales.filter((special) =>
+    isValidSeenAt(progress.specials[special.id]?.seenAt),
+  ).length;
 }
 
 export function getProgressPercentage(
@@ -62,14 +114,46 @@ export function getProgressPercentage(
     0,
   );
   const seenExtras =
-    (progress.includeMovies ? Object.keys(progress.movies).length : 0) +
-    (progress.includeSpecials ? Object.keys(progress.specials).length : 0);
+    (progress.includeMovies ? getSeenMovieCount(catalog, progress) : 0) +
+    (progress.includeSpecials ? getSeenSpecialCount(catalog, progress) : 0);
   const total =
     episodeTotal +
     (progress.includeMovies ? catalog.peliculas.length : 0) +
     (progress.includeSpecials ? catalog.especiales.length : 0);
   const seen = getSeenEpisodeCount(catalog, progress) + seenExtras;
   return total === 0 ? 0 : Math.round((seen / total) * 100);
+}
+
+export function getViewedMinutes(
+  catalog: CatalogoSerie,
+  progress: ProgressData,
+): number {
+  return catalog.temporadas.reduce(
+    (total, season) =>
+      total +
+      season.episodios.reduce(
+        (minutes, episode) =>
+          minutes +
+          (isValidSeenAt(progress.episodes[episode.id]?.seenAt)
+            ? episode.duracion || season.duracionMedia
+            : 0),
+        0,
+      ),
+    0,
+  );
+}
+
+export function getCompletedSeasonCount(
+  catalog: CatalogoSerie,
+  progress: ProgressData,
+): number {
+  return catalog.temporadas.filter(
+    (season) =>
+      season.episodios.length > 0 &&
+      season.episodios.every((episode) =>
+        isValidSeenAt(progress.episodes[episode.id]?.seenAt),
+      ),
+  ).length;
 }
 
 export function getRemainingMinutes(
@@ -86,7 +170,7 @@ export function getRemainingMinutes(
       season.episodios.reduce(
         (minutes, episode) =>
           minutes +
-          (progress.episodes[episode.id]?.seenAt
+          (isValidSeenAt(progress.episodes[episode.id]?.seenAt)
             ? 0
             : episode.duracion || season.duracionMedia),
         0,
@@ -109,7 +193,9 @@ export function getStreak(
   best: number;
 } {
   const dates = new Set(
-    seenDates.map((value) => new Date(value).toISOString().slice(0, 10)),
+    seenDates
+      .filter((value) => Number.isFinite(Date.parse(value)))
+      .map((value) => new Date(value).toISOString().slice(0, 10)),
   );
   if (dates.size === 0) return { current: 0, best: 0 };
 
@@ -145,15 +231,15 @@ export function getNextEpisode(
 ): EpisodioSerie | undefined {
   return catalog.temporadas
     .flatMap((season) => season.episodios)
-    .find((episode) => !progress.episodes[episode.id]?.seenAt);
+    .find((episode) => !isValidSeenAt(progress.episodes[episode.id]?.seenAt));
 }
 
 export function getSeasonProgress(
   season: TemporadaSerie,
   progress: ProgressData,
 ): number {
-  const seen = season.episodios.filter(
-    (episode) => progress.episodes[episode.id]?.seenAt,
+  const seen = season.episodios.filter((episode) =>
+    isValidSeenAt(progress.episodes[episode.id]?.seenAt),
   ).length;
   return season.episodios.length === 0
     ? 0

@@ -20,7 +20,11 @@ export function LegalPage() {
           <p className="mt-2">
             El progreso, favoritos, perfil y ajustes se guardan únicamente en
             este dispositivo mediante localStorage. No se envían a un servidor
-            propio ni se usan analytics ni cookies de seguimiento.
+            propio ni se usan analytics ni cookies de seguimiento. El inventario
+            de Pokémon TCG y los catálogos importados también se guardan
+            localmente; no se sincronizan entre dispositivos y pueden perderse
+            si se borra el almacenamiento del navegador. Se pueden incluir en la
+            copia de seguridad de Ajustes.
           </p>
         </section>
         <section>
@@ -36,7 +40,13 @@ export function LegalPage() {
           <h2 className="font-black text-slate-950 dark:text-white">Fuentes</h2>
           <p className="mt-2">
             Los datos y sprites de Pokémon disponibles desde la Pokédex proceden
-            de PokéAPI. Los datos comprobados se pueden revisar antes de usar.
+            de PokéAPI. El catálogo de cartas y las imágenes se solicitan a
+            TCGdex y sus servidores de imágenes. TCGdex es una fuente externa no
+            afiliada a ChronoTrack; las marcas e imágenes de Pokémon pertenecen
+            a sus titulares. ChronoTrack no es un producto oficial de Pokémon.
+            Los catálogos importados pueden declarar variantes y cobertura, pero
+            la aplicación no verifica independientemente que una lista de Master
+            Set sea completa.
           </p>
         </section>
         <section>

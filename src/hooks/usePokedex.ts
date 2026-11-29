@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import { storage } from "../lib/storage";
-import { emptyPokedexProgress, type PokedexProgress } from "../store/pokedex";
+import {
+  normalizePokedexProgress,
+  type PokedexProgress,
+} from "../store/pokedex";
 
 export function usePokedexProgress() {
   const [progress, setProgress] = useState<PokedexProgress>(() => {
-    const stored = storage.read<PokedexProgress>("chronotrack.pokedex");
-    return stored ?? emptyPokedexProgress();
+    return normalizePokedexProgress(
+      storage.read<unknown>("chronotrack.pokedex"),
+    );
   });
 
   useEffect(() => {

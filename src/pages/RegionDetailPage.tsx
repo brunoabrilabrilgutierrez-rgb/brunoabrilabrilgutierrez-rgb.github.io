@@ -4,6 +4,7 @@ import serie from "../data/serie.json";
 import type { RegionData } from "../data/regiones";
 import type { CatalogoSerie } from "../data/serie";
 import { useProgress } from "../hooks/useProgress";
+import { isValidSeenAt } from "../lib/progreso";
 
 export function RegionDetailPage() {
   const { id } = useParams();
@@ -29,7 +30,7 @@ export function RegionDetailPage() {
     (sum, season) =>
       sum +
       season.episodios.filter((episode) =>
-        Boolean(progress.episodes[episode.id]?.seenAt),
+        isValidSeenAt(progress.episodes[episode.id]?.seenAt),
       ).length,
     0,
   );

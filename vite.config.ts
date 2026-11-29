@@ -49,6 +49,30 @@ export default defineConfig({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
+          {
+            urlPattern: /^https:\/\/api\.tcgdex\.net\/v2\/.*/i,
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "chronotrack-tcgdex-api",
+              expiration: {
+                maxEntries: 1200,
+                maxAgeSeconds: 60 * 60 * 24 * 14,
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/assets\.tcgdex\.net\/.*/i,
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "chronotrack-tcgdex-assets",
+              expiration: {
+                maxEntries: 1200,
+                maxAgeSeconds: 60 * 60 * 24 * 14,
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
         ],
       },
     }),

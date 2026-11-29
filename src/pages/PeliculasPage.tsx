@@ -1,6 +1,7 @@
 import serie from "../data/serie.json";
-import type { CatalogoSerie } from "../data/serie";
+import { getMovieTitle, type CatalogoSerie } from "../data/serie";
 import { useProgress } from "../hooks/useProgress";
+import { isValidSeenAt } from "../lib/progreso";
 
 export function PeliculasPage() {
   const catalog = serie as CatalogoSerie;
@@ -8,13 +9,13 @@ export function PeliculasPage() {
 
   const toggleMovie = (id: string) => {
     if (
-      progress.movies[id] &&
+      isValidSeenAt(progress.movies[id]?.seenAt) &&
       !window.confirm("¿Desmarcar esta película como vista?")
     ) {
       return;
     }
     const movies = { ...progress.movies };
-    if (movies[id]) delete movies[id];
+    if (isValidSeenAt(movies[id]?.seenAt)) delete movies[id];
     else movies[id] = { seenAt: new Date().toISOString() };
     setProgress({ ...progress, movies });
   };
@@ -27,7 +28,8 @@ export function PeliculasPage() {
       </p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {catalog.peliculas.map((movie) => {
-          const seen = Boolean(progress.movies[movie.id]);
+          const seen = isValidSeenAt(progress.movies[movie.id]?.seenAt);
+          const title = getMovieTitle(movie);
           return (
             <article
               key={movie.id}
@@ -36,19 +38,20 @@ export function PeliculasPage() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-bold text-violet-600">
-                    Película {movie.id.replace("pelicula-", "")} · {movie.ano}
+                    Película {movie.id.replace("pelicula-", "")} ·{" "}
+                    {movie.ano > 0 ? movie.ano : "año pendiente"}
                   </p>
-                  <h2 className="mt-1 text-lg font-black">{movie.tituloEs}</h2>
-                  <p className="mt-2 text-sm text-slate-500">
-                    {movie.posicionRecomendada}
-                  </p>
+                  <h2 className="mt-1 text-lg font-black">{title}</h2>
+                  {movie.posicionRecomendada !== "pendiente" && (
+                    <p className="mt-2 text-sm text-slate-500">
+                      {movie.posicionRecomendada}
+                    </p>
+                  )}
                 </div>
                 <button
                   type="button"
                   aria-label={
-                    seen
-                      ? `Desmarcar ${movie.tituloEs}`
-                      : `Marcar ${movie.tituloEs} como vista`
+                    seen ? `Desmarcar ${title}` : `Marcar ${title} como vista`
                   }
                   onClick={() => toggleMovie(movie.id)}
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-lg font-black ${seen ? "border-emerald-500 bg-emerald-500 text-white" : "border-slate-300 dark:border-slate-700"}`}
@@ -56,9 +59,14 @@ export function PeliculasPage() {
                   {seen ? "✓" : ""}
                 </button>
               </div>
-              {(movie.pendiente || movie.duracionPendiente) && (
-                <p className="mt-3 text-xs text-amber-700">
-                  dato pendiente de revisar
+              {movie.pendiente && (
+                <p className="mt-3 text-xs text-amber-700 dark:text-amber-300">
+                  Título y datos oficiales pendientes de verificar
+                </p>
+              )}
+              {movie.duracion > 0 && (
+                <p className="mt-2 text-xs text-slate-500">
+                  {movie.duracion} minutos
                 </p>
               )}
             </article>

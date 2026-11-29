@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useTheme } from "../hooks/useTheme";
 import { useAchievements } from "../hooks/useAchievements";
@@ -13,17 +14,20 @@ const navItems = [
   { to: "/cronologia", label: "Cronología", short: "Serie" },
   { to: "/peliculas", label: "Películas", short: "Películas" },
   { to: "/pokedex", label: "Pokédex", short: "Pokédex" },
+  { to: "/colecciones", label: "Colecciones TCG", short: "TCG" },
   { to: "/logros", label: "Logros", short: "Logros" },
   { to: "/perfil", label: "Perfil", short: "Perfil" },
 ];
 
 const extraNavItems = [
+  { to: "/lista-deseos", label: "Lista de deseos" },
   { to: "/favoritos", label: "Favoritos" },
   { to: "/buscar", label: "Buscar" },
   { to: "/ajustes", label: "Ajustes" },
 ];
 
 export function Layout() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
   const { newlyUnlocked, clearNewlyUnlocked } = useAchievements();
   const { canInstall, install } = usePwaInstall();
@@ -56,7 +60,7 @@ export function Layout() {
         ))}
       </select>
       <header className="sticky top-0 z-40 hidden border-b border-slate-200 bg-white/95 backdrop-blur md:block dark:border-slate-800 dark:bg-slate-950/95">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-6 py-3">
           <NavLink
             to="/"
             className="text-xl font-black tracking-tight text-rose-600 dark:text-rose-400"
@@ -65,7 +69,7 @@ export function Layout() {
           </NavLink>
           <nav
             aria-label="Navegación principal"
-            className="flex items-center gap-1"
+            className="order-last flex basis-full flex-wrap items-center justify-center gap-1 pt-2"
           >
             {navItems.map((item) => (
               <NavLink
@@ -162,7 +166,37 @@ export function Layout() {
         </div>
       </header>
 
-      <main className="pb-20 md:pb-0">
+      <button
+        type="button"
+        aria-expanded={mobileMenuOpen}
+        aria-controls="mobile-extra-navigation"
+        onClick={() => setMobileMenuOpen((open) => !open)}
+        className="fixed left-3 top-3 z-50 min-h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold shadow md:hidden dark:border-slate-700 dark:bg-slate-900"
+      >
+        Más
+      </button>
+      {mobileMenuOpen && (
+        <nav
+          id="mobile-extra-navigation"
+          aria-label="Más opciones"
+          className="fixed left-3 top-14 z-50 grid w-52 gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl md:hidden dark:border-slate-700 dark:bg-slate-900"
+        >
+          {extraNavItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              onClick={() => setMobileMenuOpen(false)}
+              className={({ isActive }) =>
+                `rounded-xl px-3 py-3 text-sm font-bold ${isActive ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300" : "text-slate-700 dark:text-slate-200"}`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+      )}
+
+      <main className="pb-32 md:pb-0">
         <Outlet />
       </main>
 
@@ -196,7 +230,7 @@ export function Layout() {
 
       <nav
         aria-label="Navegación principal"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-7 border-t border-slate-200 bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-slate-200 bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95"
       >
         {navItems.map((item) => (
           <NavLink

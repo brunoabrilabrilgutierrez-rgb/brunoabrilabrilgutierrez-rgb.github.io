@@ -41,7 +41,12 @@ export class LocalStorageAdapter implements StorageAdapter {
   }
 
   clear(): void {
-    localStorage.clear();
+    const keysToRemove: string[] = [];
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (key?.startsWith("chronotrack.")) keysToRemove.push(key);
+    }
+    keysToRemove.forEach((key) => localStorage.removeItem(key));
   }
 
   exportData(): string {

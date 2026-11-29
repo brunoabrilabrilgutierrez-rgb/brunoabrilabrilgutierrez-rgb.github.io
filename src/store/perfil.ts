@@ -10,6 +10,7 @@ export interface ProfileVisibility {
   favoriteSeason: boolean;
   achievements: boolean;
   completedRegions: boolean;
+  completedSeasons: boolean;
   biography: boolean;
 }
 
@@ -56,6 +57,7 @@ export const defaultProfile = (): ProfileData => ({
     favoriteSeason: false,
     achievements: false,
     completedRegions: false,
+    completedSeasons: false,
     biography: false,
   },
 });

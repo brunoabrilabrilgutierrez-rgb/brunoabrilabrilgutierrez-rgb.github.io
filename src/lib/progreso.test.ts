@@ -2,10 +2,15 @@ import { describe, expect, it } from "vitest";
 import type { CatalogoSerie } from "../data/serie";
 import { emptyProgress } from "../store/progreso";
 import {
+  getCompletedSeasonCount,
   getProgressPercentage,
+  getRecentEpisodes,
   getRemainingMinutes,
+  getSeenEpisodeCount,
+  getSeenMovieCount,
   getStreak,
   markThroughEpisode,
+  getViewedMinutes,
 } from "./progreso";
 
 const catalog: CatalogoSerie = {
@@ -72,6 +77,34 @@ describe("lógica de progreso", () => {
     progress = markThroughEpisode(catalog, progress, "e2");
     expect(getProgressPercentage(catalog, progress)).toBe(67);
     expect(getRemainingMinutes(catalog, progress)).toBe(20);
+    expect(getViewedMinutes(catalog, progress)).toBe(40);
+    expect(getCompletedSeasonCount(catalog, progress)).toBe(0);
+  });
+
+  it("ignora claves antiguas que no existen en el catálogo", () => {
+    const progress = {
+      ...emptyProgress(),
+      episodes: { e1: { seenAt: "fecha-inválida" } },
+      movies: { "removed-movie": { seenAt: "2026-11-28T10:00:00Z" } },
+      includeMovies: true,
+    };
+    expect(getSeenEpisodeCount(catalog, progress)).toBe(0);
+    expect(getSeenMovieCount(catalog, progress)).toBe(0);
+    expect(getProgressPercentage(catalog, progress)).toBe(0);
+  });
+
+  it("ordena actividad reciente por fecha y limita resultados", () => {
+    const progress = {
+      ...emptyProgress(),
+      episodes: {
+        e1: { seenAt: "2026-11-26T10:00:00Z" },
+        e2: { seenAt: "2026-11-28T10:00:00Z" },
+        e3: { seenAt: "2026-11-27T10:00:00Z" },
+      },
+    };
+    expect(
+      getRecentEpisodes(catalog, progress, 2).map(({ episode }) => episode.id),
+    ).toEqual(["e2", "e3"]);
   });
 
   it("calcula racha actual y mejor", () => {
@@ -81,5 +114,9 @@ describe("lógica de progreso", () => {
     );
     expect(result.current).toBe(3);
     expect(result.best).toBe(3);
+  });
+
+  it("ignora fechas dañadas en el historial", () => {
+    expect(getStreak(["no-es-una-fecha"])).toEqual({ current: 0, best: 0 });
   });
 });

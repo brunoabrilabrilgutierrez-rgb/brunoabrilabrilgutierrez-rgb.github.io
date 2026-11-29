@@ -6,7 +6,11 @@ import type { EpisodeProgress } from "../store/progreso";
 import { getEpisodeTitle } from "../lib/i18n";
 import { useLocale } from "../hooks/useLocale";
 import { useProgress } from "../hooks/useProgress";
-import { markEpisode, markThroughEpisode } from "../lib/progreso";
+import {
+  isValidSeenAt,
+  markEpisode,
+  markThroughEpisode,
+} from "../lib/progreso";
 import { useSeriesEdition } from "../hooks/useSeriesEdition";
 import {
   getEditionEpisodes,
@@ -35,7 +39,7 @@ export function TemporadaPage() {
 
   const episodes = season
     ? seasonEpisodes.filter((episode) => {
-        const seen = Boolean(progress.episodes[episode.id]?.seenAt);
+        const seen = isValidSeenAt(progress.episodes[episode.id]?.seenAt);
         const matchesFilter =
           filter === "todos" || (filter === "vistos" ? seen : !seen);
         const matchesSearch =
@@ -59,14 +63,15 @@ export function TemporadaPage() {
   }
 
   const nextEpisode = seasonEpisodes.find(
-    (episode) => !progress.episodes[episode.id]?.seenAt,
+    (episode) => !isValidSeenAt(progress.episodes[episode.id]?.seenAt),
   );
 
   const markSeason = (seen: boolean) => {
     if (
       !seen &&
-      seasonEpisodes.filter((episode) => progress.episodes[episode.id]?.seenAt)
-        .length > 3 &&
+      seasonEpisodes.filter((episode) =>
+        isValidSeenAt(progress.episodes[episode.id]?.seenAt),
+      ).length > 3 &&
       !window.confirm(
         "¿Desmarcar todos los episodios vistos de esta temporada?",
       )
@@ -187,7 +192,7 @@ export function TemporadaPage() {
       <div className="mt-5 grid grid-cols-6 gap-2 sm:grid-cols-9 lg:grid-cols-12">
         {episodes.map((episode) => {
           const entry = progress.episodes[episode.id];
-          const seen = Boolean(entry?.seenAt);
+          const seen = isValidSeenAt(entry?.seenAt);
           const localized = getEpisodeTitle(episode, locale);
           return (
             <button

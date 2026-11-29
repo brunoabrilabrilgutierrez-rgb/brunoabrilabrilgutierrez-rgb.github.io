@@ -1,9 +1,10 @@
 import { NavLink } from "react-router-dom";
 import serie from "../data/serie.json";
-import type { CatalogoSerie } from "../data/serie";
+import { getMovieTitle, type CatalogoSerie } from "../data/serie";
 import { useProgress } from "../hooks/useProgress";
 import { useSeriesEdition } from "../hooks/useSeriesEdition";
 import { getEditionEpisodes } from "../lib/episodeEdition";
+import { isValidSeenAt } from "../lib/progreso";
 
 export function CronologiaPage() {
   const catalogo = serie as CatalogoSerie;
@@ -24,8 +25,8 @@ export function CronologiaPage() {
             season.episodios,
             edition,
           );
-          const seen = visibleEpisodes.filter(
-            (episode) => progress.episodes[episode.id]?.seenAt,
+          const seen = visibleEpisodes.filter((episode) =>
+            isValidSeenAt(progress.episodes[episode.id]?.seenAt),
           ).length;
           const percentage =
             visibleEpisodes.length === 0
@@ -67,10 +68,12 @@ export function CronologiaPage() {
                     <span className="mr-2 font-black text-violet-700 dark:text-violet-300">
                       Película
                     </span>
-                    {movie.tituloEs}
+                    {getMovieTitle(movie)}
                   </span>
                   <span className="text-xs text-slate-500">
-                    {progress.movies[movie.id] ? "Vista ✓" : "Pendiente"}
+                    {isValidSeenAt(progress.movies[movie.id]?.seenAt)
+                      ? "Vista ✓"
+                      : "Pendiente"}
                   </span>
                 </NavLink>
               ))}

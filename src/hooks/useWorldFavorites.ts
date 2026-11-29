@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { storage } from "../lib/storage";
-import { emptyWorldFavorites, type WorldFavorites } from "../store/world";
+import { normalizeWorldFavorites, type WorldFavorites } from "../store/world";
 
 export function useWorldFavorites() {
-  const [favorites, setFavorites] = useState<WorldFavorites>(
-    () =>
-      storage.read<WorldFavorites>("chronotrack.world-favorites") ??
-      emptyWorldFavorites(),
+  const [favorites, setFavorites] = useState<WorldFavorites>(() =>
+    normalizeWorldFavorites(
+      storage.read<unknown>("chronotrack.world-favorites"),
+    ),
   );
 
   useEffect(() => {

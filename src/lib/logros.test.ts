@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { CatalogoSerie } from "../data/serie";
 import { emptyAchievements } from "../store/logros";
 import { emptyProgress } from "../store/progreso";
-import { getAchievementStates } from "./logros";
+import {
+  getAchievementStates,
+  getAchievementTarget,
+  achievements,
+} from "./logros";
 
 const catalog: CatalogoSerie = {
   version: 1,
@@ -78,5 +82,24 @@ describe("desbloqueo de logros", () => {
     expect(
       result.newlyUnlocked.some((item) => item.id === "region-kanto"),
     ).toBe(true);
+  });
+
+  it("usa las cantidades reales del catálogo en los hitos de finalización", () => {
+    expect(
+      getAchievementTarget(
+        achievements.find((item) => item.id === "serie-completa")!,
+        catalog,
+      ),
+    ).toBe(1);
+    expect(
+      getAchievementTarget(
+        achievements.find((item) => item.id === "peliculas")!,
+        catalog,
+      ),
+    ).toBe(0);
+    expect(
+      getAchievementStates(catalog, emptyProgress(), emptyAchievements())
+        .unlockedAt.peliculas,
+    ).toBeUndefined();
   });
 });
