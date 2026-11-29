@@ -1,49 +1,43 @@
 import { useState } from "react";
-import { paypalUrl, supportEmail, supportUrl } from "../config/support";
+import { paypalAmountUrl, supportEmail, supportUrl } from "../config/support";
 
-const fixedAmounts = [1, 3, 5, 10, 20];
-
-function paypalAmountUrl(amount: number) {
-  if (!paypalUrl) return "";
-  if (paypalUrl.includes("paypal.me")) {
-    return `${paypalUrl.replace(/\/$/, "")}/${amount}EUR`;
-  }
-  const separator = paypalUrl.includes("?") ? "&" : "?";
-  return `${paypalUrl}${separator}amount=${amount}&currency_code=EUR`;
-}
+const fixedAmounts = [1, 3, 5, 10];
 
 export function ApoyaPage() {
-  const [customAmount, setCustomAmount] = useState("2");
-  const parsedCustomAmount = Number(customAmount);
+  const [customAmount, setCustomAmount] = useState("");
+  const normalizedAmount = customAmount.trim().replace(",", ".");
+  const parsedCustomAmount = Number(normalizedAmount);
   const validCustomAmount =
+    /^\d+(?:\.\d{1,2})?$/.test(normalizedAmount) &&
     Number.isFinite(parsedCustomAmount) &&
     parsedCustomAmount >= 1 &&
     parsedCustomAmount <= 10000;
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-10 text-center sm:px-6">
-      <h1 className="text-3xl font-black">Apoya Chorno Tracker</h1>
+      <h1 className="text-3xl font-black">Apoya al creador</h1>
       <p className="mt-4 text-slate-600 dark:text-slate-300">
-        Chorno Tracker seguirá siendo gratuito y local. Si se configura un
-        enlace de apoyo, podrás usarlo aquí.
+        Si disfrutas ChronoTrack, puedes ayudar a mantener el proyecto. El apoyo
+        es voluntario y el pago se completa de forma segura en PayPal.
       </p>
       {!supportUrl ? (
         <div className="mt-6 space-y-3">
           <p className="rounded-2xl border border-dashed border-slate-300 p-5 text-sm text-slate-500">
-            Las donaciones por PayPal todavía no están configuradas.
+            Los pagos por PayPal todavía no están configurados.
           </p>
         </div>
       ) : (
         <div className="mt-7">
-          <h2 className="font-black">Elige una cantidad</h2>
-          <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
+          <h2 className="font-black">Elige cuánto quieres aportar</h2>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {fixedAmounts.map((amount) => (
               <a
                 key={amount}
                 href={paypalAmountUrl(amount)}
                 target="_blank"
                 rel="noreferrer"
-                className="flex min-h-14 items-center justify-center rounded-2xl border border-slate-300 font-black hover:border-rose-500 hover:text-rose-600 dark:border-slate-700"
+                aria-label={`Apoyar con ${amount} euros`}
+                className="flex min-h-14 items-center justify-center rounded-2xl border border-slate-300 font-black transition hover:border-rose-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:hover:bg-rose-950"
               >
                 {amount} €
               </a>
@@ -60,36 +54,45 @@ export function ApoyaPage() {
             <div className="mt-2 flex gap-3">
               <input
                 id="donacion-personalizada"
-                type="number"
-                min={1}
-                max={10000}
-                step="0.01"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
                 value={customAmount}
                 onChange={(event) => setCustomAmount(event.target.value)}
+                aria-describedby={
+                  customAmount && !validCustomAmount
+                    ? "donacion-error"
+                    : undefined
+                }
                 className="min-h-12 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 dark:border-slate-700 dark:bg-slate-950"
+                placeholder="Ej. 7,50"
               />
               {validCustomAmount ? (
                 <a
                   href={paypalAmountUrl(parsedCustomAmount)}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex min-h-12 items-center rounded-xl bg-rose-600 px-5 font-bold text-white"
+                  className="flex min-h-12 items-center rounded-xl bg-rose-600 px-5 font-bold text-white hover:bg-rose-700"
                 >
-                  Donar
+                  Apoyar
                 </a>
               ) : (
                 <button
                   type="button"
                   disabled
-                  className="min-h-12 rounded-xl bg-slate-300 px-5 font-bold text-slate-600"
+                  className="min-h-12 cursor-not-allowed rounded-xl bg-slate-300 px-5 font-bold text-slate-600"
                 >
-                  Donar
+                  Apoyar
                 </button>
               )}
             </div>
-            {!validCustomAmount && (
-              <p className="mt-2 text-left text-xs text-amber-700">
-                Introduce una cantidad entre 1 y 10.000 euros.
+            {customAmount && !validCustomAmount && (
+              <p
+                id="donacion-error"
+                className="mt-2 text-left text-xs text-amber-700 dark:text-amber-300"
+              >
+                Introduce un importe de 1 a 10.000 €, con un máximo de dos
+                decimales.
               </p>
             )}
           </div>
@@ -105,7 +108,7 @@ export function ApoyaPage() {
           href={`mailto:${supportEmail}?subject=${encodeURIComponent(
             "Contacto con Chorno Tracker",
           )}&body=${encodeURIComponent(
-            "Hola, me gustaría hablar sobre Chorno Tracker.",
+            "Hola, me gustaría hablar sobre ChronoTrack.",
           )}`}
           className="mt-4 flex min-h-12 items-center justify-center rounded-2xl bg-slate-950 px-5 font-bold text-white dark:bg-rose-600"
         >

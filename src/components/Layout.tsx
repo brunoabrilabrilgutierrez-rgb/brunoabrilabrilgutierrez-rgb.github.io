@@ -24,6 +24,7 @@ const extraNavItems = [
   { to: "/favoritos", label: "Favoritos" },
   { to: "/buscar", label: "Buscar" },
   { to: "/ajustes", label: "Ajustes" },
+  { to: "/apoya", label: "Apoya al creador" },
 ];
 
 export function Layout() {
