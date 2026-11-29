@@ -61,7 +61,7 @@ export function PeliculasPage() {
               </div>
               {movie.pendiente && (
                 <p className="mt-3 text-xs text-amber-700 dark:text-amber-300">
-                  Título y datos oficiales pendientes de verificar
+                  Otros datos oficiales pendientes de verificar
                 </p>
               )}
               {movie.duracion > 0 && (
