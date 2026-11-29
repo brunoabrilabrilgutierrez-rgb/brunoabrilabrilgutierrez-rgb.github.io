@@ -33,8 +33,13 @@ export interface PeliculaSerie {
   ano: number;
   duracion: number;
   duracionPendiente?: boolean;
+  duracionNota?: string;
   posicionRecomendada: string;
   temporadaDespues: number | null;
+  region: string;
+  continuidad: "principal" | "alternativa" | "remake";
+  sinopsis: string;
+  posterUrl?: string;
   pendiente: boolean;
 }
 

@@ -12834,8 +12834,12 @@
       "tituloLatino": "Mewtwo Contraataca",
       "tituloEn": "Pokémon the First Movie: Mewtwo Strikes Back",
       "ano": 1998,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 75,
+      "posicionRecomendada": "Después de la temporada 1",
+      "temporadaDespues": 1,
+      "region": "Isla Nueva (Kanto)",
+      "continuidad": "principal",
+      "sinopsis": "Mewtwo, creado en un laboratorio a partir del ADN de Mew, escapa y reta a entrenadores para decidir si los Pokémon clonados pueden superar a los originales.",
       "pendiente": true
     },
     {
@@ -12845,8 +12849,12 @@
       "tituloLatino": "El poder de uno",
       "tituloEn": "Pokémon the Movie 2000: The Power of One",
       "ano": 1999,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 82,
+      "posicionRecomendada": "Después de la temporada 2",
+      "temporadaDespues": 2,
+      "region": "Islas Naranja (Shamouti)",
+      "continuidad": "principal",
+      "sinopsis": "Ash llega a las Islas Naranja cuando Lawrence III captura a las aves legendarias; el despertar de Lugia será clave para recuperar el equilibrio.",
       "pendiente": true
     },
     {
@@ -12856,8 +12864,12 @@
       "tituloLatino": "El hechizo de los Unown",
       "tituloEn": "Pokémon 3: The Movie",
       "ano": 2000,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 74,
+      "posicionRecomendada": "Después de la temporada 3",
+      "temporadaDespues": 3,
+      "region": "Greenfield (Johto)",
+      "continuidad": "principal",
+      "sinopsis": "Los Unown materializan los deseos de Molly Hale en Greenfield; Ash y sus amigos se enfrentan a Entei y buscan reunirla con su familia.",
       "pendiente": true
     },
     {
@@ -12867,8 +12879,12 @@
       "tituloLatino": "Pokémon x siempre: Celebi, la voz del bosque",
       "tituloEn": "Pokémon 4Ever: Celebi—Voice of the Forest",
       "ano": 2001,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 75,
+      "posicionRecomendada": "Después de la temporada 4",
+      "temporadaDespues": 4,
+      "region": "Bosque de Johto",
+      "continuidad": "principal",
+      "sinopsis": "Sammy protege a Celebi, herido y perseguido por un cazador, y queda envuelto en un viaje temporal que conecta el pasado y el presente.",
       "pendiente": true
     },
     {
@@ -12878,8 +12894,12 @@
       "tituloLatino": "Héroes Pokémon: Latios y Latias",
       "tituloEn": "Pokémon Heroes: Latios and Latias",
       "ano": 2002,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 72,
+      "posicionRecomendada": "Después de la temporada 5",
+      "temporadaDespues": 5,
+      "region": "Alto Mare (Johto)",
+      "continuidad": "principal",
+      "sinopsis": "En Alto Mare, Ash y sus amigos ayudan a Latias y Latios a proteger la ciudad y la Gota Alma frente a dos ladronas.",
       "pendiente": true
     },
     {
@@ -12888,8 +12908,12 @@
       "tituloLatino": "Jirachi y los deseos",
       "tituloEn": "Pokémon: Jirachi—Wish Maker",
       "ano": 2003,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 81,
+      "posicionRecomendada": "Después de la temporada 6",
+      "temporadaDespues": 6,
+      "region": "Forina (Hoenn)",
+      "continuidad": "principal",
+      "sinopsis": "Durante la llegada del Cometa Milenario, Ash y sus amigos protegen a Jirachi de un mago que quiere aprovechar su energía.",
       "pendiente": true
     },
     {
@@ -12898,8 +12922,12 @@
       "tituloLatino": "El destino de Deoxys",
       "tituloEn": "Pokémon: Destiny Deoxys",
       "ano": 2004,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 100,
+      "posicionRecomendada": "Después de la temporada 7",
+      "temporadaDespues": 7,
+      "region": "Ciudad LaRousse (Hoenn)",
+      "continuidad": "principal",
+      "sinopsis": "En Ciudad LaRousse, el regreso de Deoxys provoca un conflicto con Rayquaza y pone en riesgo a la ciudad; Ash y sus amigos ayudan a Tory.",
       "pendiente": true
     },
     {
@@ -12909,8 +12937,12 @@
       "tituloLatino": "Lucario y el misterio de Mew",
       "tituloEn": "Pokémon: Lucario and the Mystery of Mew",
       "ano": 2005,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 101,
+      "posicionRecomendada": "Después de la temporada 8",
+      "temporadaDespues": 8,
+      "region": "Árbol del Comienzo (región no especificada)",
+      "continuidad": "principal",
+      "sinopsis": "Ash y sus amigos llegan al Árbol del Comienzo para ayudar a Mew, mientras Lucario descubre la verdad sobre el sacrificio de su antiguo maestro.",
       "pendiente": true
     },
     {
@@ -12920,8 +12952,12 @@
       "tituloLatino": "Pokémon Ranger y el Templo del Mar",
       "tituloEn": "Pokémon Ranger and the Temple of the Sea",
       "ano": 2006,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 107,
+      "posicionRecomendada": "Después de la temporada 9",
+      "temporadaDespues": 9,
+      "region": "Templo del Mar (región no especificada)",
+      "continuidad": "principal",
+      "sinopsis": "El Pokémon Ranger Jackie protege el huevo de Manaphy de un pirata y acompaña a Ash y sus amigos hasta el Templo del Mar.",
       "pendiente": true
     },
     {
@@ -12931,8 +12967,12 @@
       "tituloLatino": "El surgimiento de Darkrai",
       "tituloEn": "Pokémon: The Rise of Darkrai",
       "ano": 2007,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 90,
+      "posicionRecomendada": "Después de la temporada 10",
+      "temporadaDespues": 10,
+      "region": "Alamos (Sinnoh)",
+      "continuidad": "principal",
+      "sinopsis": "En Alamos, Darkrai intenta defender la ciudad cuando el choque entre Dialga y Palkia amenaza con destruir el espacio que la rodea.",
       "pendiente": true
     },
     {
@@ -12942,8 +12982,12 @@
       "tituloLatino": "Giratina y el guerrero celestial",
       "tituloEn": "Pokémon: Giratina and the Sky Warrior",
       "ano": 2008,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 96,
+      "posicionRecomendada": "Después de la temporada 11",
+      "temporadaDespues": 11,
+      "region": "Mundo Inverso (Sinnoh)",
+      "continuidad": "principal",
+      "sinopsis": "Ash y sus amigos ayudan a Shaymin a regresar a su hogar mientras Giratina los arrastra al Mundo Inverso.",
       "pendiente": true
     },
     {
@@ -12953,8 +12997,12 @@
       "tituloLatino": "Arceus y la joya de la vida",
       "tituloEn": "Pokémon: Arceus and the Jewel of Life",
       "ano": 2009,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 94,
+      "posicionRecomendada": "Después de la temporada 12",
+      "temporadaDespues": 12,
+      "region": "Michina (Sinnoh)",
+      "continuidad": "principal",
+      "sinopsis": "Ash y sus amigos viajan al pasado de Michina para descubrir por qué Arceus regresa enfurecido y evitar una catástrofe.",
       "pendiente": true
     },
     {
@@ -12964,8 +13012,12 @@
       "tituloLatino": "Zoroark, el maestro de ilusiones",
       "tituloEn": "Pokémon—Zoroark: Master of Illusions",
       "ano": 2010,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 95,
+      "posicionRecomendada": "Después de la temporada 13",
+      "temporadaDespues": 13,
+      "region": "Ciudad Corona (era Sinnoh; región exacta no especificada)",
+      "continuidad": "principal",
+      "sinopsis": "Zorua busca reencontrarse con Zoroark en Ciudad Corona, mientras un plan de Kodai amenaza a ambos y a los Pokémon legendarios de la ciudad.",
       "pendiente": true
     },
     {
@@ -12975,8 +13027,13 @@
       "tituloLatino": "Blanco — Victini y Zekrom / Negro — Victini y Reshiram",
       "tituloEn": "Pokémon the Movie: Black—Victini and Reshiram / White—Victini and Zekrom",
       "ano": 2011,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 95,
+      "duracionNota": "95 min por versión",
+      "posicionRecomendada": "Después de la temporada 14",
+      "temporadaDespues": 14,
+      "region": "Eindoak (Teselia)",
+      "continuidad": "principal",
+      "sinopsis": "En Eindoak, Ash conoce a Victini y ayuda a detener el plan de Damon. Las versiones Negro y Blanco presentan a Reshiram o Zekrom según la edición.",
       "pendiente": true
     },
     {
@@ -12986,8 +13043,12 @@
       "tituloLatino": "Kyurem contra el espadachín místico",
       "tituloEn": "Pokémon the Movie: Kyurem vs. the Sword of Justice",
       "ano": 2012,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 71,
+      "posicionRecomendada": "Después de la temporada 15",
+      "temporadaDespues": 15,
+      "region": "Teselia",
+      "continuidad": "principal",
+      "sinopsis": "Keldeo desafía a Kyurem para demostrar que puede unirse a los Espadachines Místicos; Ash y sus amigos lo ayudan a afrontar el reto.",
       "pendiente": true
     },
     {
@@ -12997,8 +13058,12 @@
       "tituloLatino": "Genesect y el despertar de una leyenda",
       "tituloEn": "Pokémon the Movie: Genesect and the Legend Awakened",
       "ano": 2013,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 72,
+      "posicionRecomendada": "Después de la temporada 16",
+      "temporadaDespues": 16,
+      "region": "Ciudad Nueva York (Teselia)",
+      "continuidad": "principal",
+      "sinopsis": "Ash, Iris y Cilan ayudan a un grupo de Genesect que busca un hogar, mientras Mewtwo intenta proteger la ciudad del conflicto.",
       "pendiente": true
     },
     {
@@ -13008,8 +13073,12 @@
       "tituloLatino": "Diancie y la crisálida de la destrucción",
       "tituloEn": "Pokémon the Movie: Diancie and the Cocoon of Destruction",
       "ano": 2014,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 77,
+      "posicionRecomendada": "Después de la temporada 17",
+      "temporadaDespues": 17,
+      "region": "Dominio Diamante (Kalos)",
+      "continuidad": "principal",
+      "sinopsis": "La princesa Diancie emprende un viaje para crear un nuevo Diamante Corazón y salvar el Dominio Diamante.",
       "pendiente": true
     },
     {
@@ -13019,8 +13088,12 @@
       "tituloLatino": "Hoopa y un duelo histórico",
       "tituloEn": "Pokémon the Movie: Hoopa and the Clash of Ages",
       "ano": 2015,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 78,
+      "posicionRecomendada": "Después de la temporada 18",
+      "temporadaDespues": 18,
+      "region": "Ciudad Dahara (Kalos)",
+      "continuidad": "principal",
+      "sinopsis": "En Ciudad Dahara, Ash y sus amigos conocen a Hoopa, cuyo poder liberado abre un conflicto que amenaza la ciudad.",
       "pendiente": true
     },
     {
@@ -13030,8 +13103,12 @@
       "tituloLatino": "Volcanion y la maravilla mecánica",
       "tituloEn": "Pokémon the Movie: Volcanion and the Mechanical Marvel",
       "ano": 2016,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 95,
+      "posicionRecomendada": "Después de la temporada 19",
+      "temporadaDespues": 19,
+      "region": "Reino de Azoth (Kalos)",
+      "continuidad": "principal",
+      "sinopsis": "Volcanion se ve obligado a colaborar con Ash para rescatar a Magearna de un plan de la familia real del Reino de Azoth.",
       "pendiente": true
     },
     {
@@ -13041,8 +13118,12 @@
       "tituloLatino": "La película Pokémon: ¡Yo te elijo!",
       "tituloEn": "Pokémon the Movie: I Choose You!",
       "ano": 2017,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 97,
+      "posicionRecomendada": "Continuidad alternativa · primera película",
+      "temporadaDespues": null,
+      "region": "Kanto (continuidad alternativa)",
+      "continuidad": "alternativa",
+      "sinopsis": "En una continuidad alternativa, Ash conoce a Pikachu y emprende un viaje para encontrar al Pokémon legendario Ho-Oh.",
       "pendiente": true
     },
     {
@@ -13052,8 +13133,12 @@
       "tituloLatino": "La película Pokémon: El poder de todos",
       "tituloEn": "Pokémon the Movie: The Power of Us",
       "ano": 2018,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 100,
+      "posicionRecomendada": "Continuidad alternativa · después de la película 20",
+      "temporadaDespues": null,
+      "region": "Ciudad Fula (región no especificada)",
+      "continuidad": "alternativa",
+      "sinopsis": "Durante la Fiesta del Viento de Ciudad Fula, Ash y Pikachu se unen a varios habitantes para proteger la ciudad de una amenaza en el bosque cercano.",
       "pendiente": true
     },
     {
@@ -13063,8 +13148,12 @@
       "tituloLatino": "Pokémon: Mewtwo contraataca-Evolución",
       "tituloEn": "Pokémon: Mewtwo Strikes Back—Evolution",
       "ano": 2019,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 98,
+      "posicionRecomendada": "Remake de la película 1 · continuidad independiente",
+      "temporadaDespues": null,
+      "region": "Kanto (remake)",
+      "continuidad": "remake",
+      "sinopsis": "Remake CGI de la primera película: Mewtwo, creado mediante clonación, se rebela contra sus creadores y confronta a Ash y sus amigos.",
       "pendiente": true
     },
     {
@@ -13074,8 +13163,12 @@
       "tituloLatino": "La película Pokémon: Los secretos de la selva",
       "tituloEn": "Pokémon the Movie: Secrets of the Jungle",
       "ano": 2020,
-      "duracion": 0,
-      "posicionRecomendada": "pendiente",
+      "duracion": 100,
+      "posicionRecomendada": "Continuidad alternativa · después de la película 21",
+      "temporadaDespues": null,
+      "region": "Selva Okoya (región no especificada)",
+      "continuidad": "alternativa",
+      "sinopsis": "Koko, criado por Zarude en la selva Okoya, conoce a Ash y empieza a descubrir su origen mientras una amenaza pone en riesgo su hogar.",
       "pendiente": true
     }
   ],
