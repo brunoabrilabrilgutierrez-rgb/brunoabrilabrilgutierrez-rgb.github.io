@@ -8,9 +8,9 @@ export function LegalPage() {
             Proyecto de fans
           </h2>
           <p className="mt-2">
-            Chorno Tracker es un proyecto independiente de fans. No está
-            afiliado, respaldado ni patrocinado por Nintendo, The Pokémon
-            Company ni Game Freak.
+            Chrono Track es un proyecto independiente de fans. No está afiliado,
+            respaldado ni patrocinado por Nintendo, The Pokémon Company ni Game
+            Freak.
           </p>
         </section>
         <section>
@@ -42,8 +42,8 @@ export function LegalPage() {
             Los datos y sprites de Pokémon disponibles desde la Pokédex proceden
             de PokéAPI. El catálogo de cartas y las imágenes se solicitan a
             TCGdex y sus servidores de imágenes. TCGdex es una fuente externa no
-            afiliada a ChronoTrack; las marcas e imágenes de Pokémon pertenecen
-            a sus titulares. ChronoTrack no es un producto oficial de Pokémon.
+            afiliada a Chrono Track; las marcas e imágenes de Pokémon pertenecen
+            a sus titulares. Chrono Track no es un producto oficial de Pokémon.
             Los catálogos importados pueden declarar variantes y cobertura, pero
             la aplicación no verifica independientemente que una lista de Master
             Set sea completa.
@@ -54,8 +54,8 @@ export function LegalPage() {
             Anuncios publicitarios
           </h2>
           <p className="mt-2">
-            Chorno Tracker puede cargar Google AdSense solo después de aceptar
-            la publicidad opcional. Google puede usar cookies o identificadores
+            Chrono Track puede cargar Google AdSense solo después de aceptar la
+            publicidad opcional. Google puede usar cookies o identificadores
             para medir anuncios y mostrar contenido relevante. Si rechazas, no
             se cargará el script publicitario. Puedes cambiar la decisión desde
             Ajustes.

@@ -12,8 +12,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.svg"],
       manifest: {
-        name: "Chorno Tracker",
-        short_name: "Chorno Tracker",
+        name: "Chrono Track",
+        short_name: "Chrono Track",
         description:
           "Centro de mando Pokémon centrado en el progreso del anime.",
         theme_color: "#e11d48",

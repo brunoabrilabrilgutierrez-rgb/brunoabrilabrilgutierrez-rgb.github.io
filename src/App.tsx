@@ -125,7 +125,7 @@ function NotFound() {
   return (
     <PlaceholderPage
       title="Página no encontrada"
-      description="Esta ruta no existe en Chorno Tracker."
+      description="Esta ruta no existe en Chrono Track."
     />
   );
 }

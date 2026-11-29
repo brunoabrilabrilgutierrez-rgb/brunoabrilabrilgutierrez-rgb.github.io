@@ -106,9 +106,9 @@ export function ApoyaPage() {
         </p>
         <a
           href={`mailto:${supportEmail}?subject=${encodeURIComponent(
-            "Contacto con Chorno Tracker",
+            "Contacto con Chrono Track",
           )}&body=${encodeURIComponent(
-            "Hola, me gustaría hablar sobre ChronoTrack.",
+            "Hola, me gustaría hablar sobre Chrono Track.",
           )}`}
           className="mt-4 flex min-h-12 items-center justify-center rounded-2xl bg-slate-950 px-5 font-bold text-white dark:bg-rose-600"
         >

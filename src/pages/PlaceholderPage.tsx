@@ -13,7 +13,7 @@ export function PlaceholderPage({ title, description }: PlaceholderPageProps) {
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-rose-600 dark:text-rose-400">
-          Chorno Tracker
+          Chrono Track
         </p>
         <h1 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white">
           {title}
