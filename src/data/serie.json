@@ -13170,6 +13170,21 @@
       "continuidad": "alternativa",
       "sinopsis": "Koko, criado por Zarude en la selva Okoya, conoce a Ash y empieza a descubrir su origen mientras una amenaza pone en riesgo su hogar.",
       "pendiente": true
+    },
+    {
+      "id": "detective-pikachu",
+      "titulo": "Pokémon: Detective Pikachu",
+      "tituloEs": "Pokémon: Detective Pikachu",
+      "tituloLatino": "Pokémon: Detective Pikachu",
+      "tituloEn": "Pokémon Detective Pikachu",
+      "ano": 2019,
+      "duracion": 104,
+      "posicionRecomendada": "Película independiente de acción real",
+      "temporadaDespues": null,
+      "region": "Ryme City (continuidad de acción real)",
+      "continuidad": "accion-real",
+      "sinopsis": "Tim Goodman llega a Ryme City para investigar la desaparición de su padre junto a un Pikachu parlante que solo él puede entender.",
+      "pendiente": true
     }
   ],
   "especiales": [

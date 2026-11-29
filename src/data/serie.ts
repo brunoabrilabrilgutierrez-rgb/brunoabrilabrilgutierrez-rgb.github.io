@@ -37,7 +37,7 @@ export interface PeliculaSerie {
   posicionRecomendada: string;
   temporadaDespues: number | null;
   region: string;
-  continuidad: "principal" | "alternativa" | "remake";
+  continuidad: "principal" | "alternativa" | "remake" | "accion-real";
   sinopsis: string;
   posterUrl?: string;
   pendiente: boolean;

@@ -25,6 +25,12 @@ export function PeliculasPage() {
       description:
         "Reversiones de películas anteriores, separadas del orden de la serie.",
     },
+    {
+      key: "accion-real",
+      title: "Acción real",
+      description:
+        "Película independiente de acción real, separada de la continuidad del anime.",
+    },
   ] as const;
 
   const toggleMovie = (id: string) => {
@@ -83,6 +89,7 @@ export function PeliculasPage() {
                 {movies.map((movie) => {
                   const seen = isValidSeenAt(progress.movies[movie.id]?.seenAt);
                   const title = getMovieTitle(movie);
+                  const filmNumber = /^pelicula-(\d+)$/.exec(movie.id)?.[1];
                   return (
                     <article
                       key={movie.id}
@@ -91,8 +98,10 @@ export function PeliculasPage() {
                       <div className="flex items-start justify-between gap-4">
                         <div>
                           <p className="text-xs font-bold text-violet-600">
-                            Película {movie.id.replace("pelicula-", "")} ·{" "}
-                            {movie.ano} · estreno japonés
+                            {filmNumber
+                              ? `Película ${filmNumber}`
+                              : "Película independiente"}{" "}
+                            · {movie.ano}
                           </p>
                           <h3 className="mt-1 text-lg font-black">{title}</h3>
                         </div>
