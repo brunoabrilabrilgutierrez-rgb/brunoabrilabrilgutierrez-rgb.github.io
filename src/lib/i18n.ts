@@ -26,6 +26,7 @@ export interface LocalizedEpisodeTitle {
   tituloEs?: string;
   tituloLatino?: string;
   tituloEn?: string;
+  tituloJa?: string;
   pendiente: boolean;
 }
 
@@ -35,6 +36,9 @@ export function getEpisodeTitle(
 ): { title: string; pending: boolean } {
   if (locale === "en" && episode.tituloEn) {
     return { title: episode.tituloEn, pending: false };
+  }
+  if (locale === "ja" && episode.tituloJa) {
+    return { title: episode.tituloJa, pending: false };
   }
   if (locale === "es-419" && episode.tituloLatino) {
     return { title: episode.tituloLatino, pending: false };

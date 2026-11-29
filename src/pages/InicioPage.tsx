@@ -101,9 +101,10 @@ export function InicioPage() {
               Temporada {nextSeason.numero} · {nextSeason.region}
             </p>
           )}
-          {(next.pendiente || nextTitle?.pending) && (
+          {nextTitle?.pending && (
             <p className="mt-2 text-sm text-amber-200">
-              dato pendiente de revisar
+              No hay un título verificado para este idioma; se muestra una
+              versión disponible.
             </p>
           )}
           <p className="mt-2 text-sm text-slate-300">

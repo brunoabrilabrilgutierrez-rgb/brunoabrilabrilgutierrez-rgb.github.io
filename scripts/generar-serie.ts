@@ -1,5 +1,19 @@
 import fs from "node:fs";
 
+interface EpisodeTitleMetadata {
+  id: string;
+  titulo: string;
+  tituloEs?: string;
+  tituloLatino?: string;
+  tituloEn?: string;
+  tituloJa?: string;
+  pendiente: boolean;
+}
+
+interface ExistingCatalog {
+  temporadas: { episodios: EpisodeTitleMetadata[] }[];
+}
+
 interface SeasonDefinition {
   numero: number;
   nombre: string;
@@ -8,6 +22,19 @@ interface SeasonDefinition {
   anoFin: number;
   numeroEpisodios: number;
   pendiente?: boolean;
+}
+
+const existingCatalogPath = "src/data/serie.json";
+const existingTitles = new Map<string, EpisodeTitleMetadata>();
+if (fs.existsSync(existingCatalogPath)) {
+  const existingCatalog = JSON.parse(
+    fs.readFileSync(existingCatalogPath, "utf8"),
+  ) as ExistingCatalog;
+  for (const season of existingCatalog.temporadas) {
+    for (const episode of season.episodios) {
+      existingTitles.set(episode.id, episode);
+    }
+  }
 }
 
 const seasons: SeasonDefinition[] = [
@@ -253,14 +280,22 @@ const temporadas = seasons.map((season) => {
     { length: season.numeroEpisodios },
     (_, index) => {
       const numeroTemporada = index + 1;
+      const id = `s${season.numero}-e${numeroTemporada}`;
+      const existing = existingTitles.get(id);
       const episodio = {
-        id: `s${season.numero}-e${numeroTemporada}`,
+        id,
         numeroGlobal: globalEpisode,
         numeroTemporada,
-        titulo: `Episodio ${numeroTemporada}`,
+        titulo: existing?.titulo ?? `Episodio ${numeroTemporada}`,
+        ...(existing?.tituloEs ? { tituloEs: existing.tituloEs } : {}),
+        ...(existing?.tituloLatino
+          ? { tituloLatino: existing.tituloLatino }
+          : {}),
+        ...(existing?.tituloEn ? { tituloEn: existing.tituloEn } : {}),
+        ...(existing?.tituloJa ? { tituloJa: existing.tituloJa } : {}),
         duracion: 22,
         especial: false,
-        pendiente: true,
+        pendiente: existing?.pendiente ?? true,
       };
       globalEpisode += 1;
       return episodio;

@@ -6,6 +6,7 @@ export interface EpisodioSerie {
   tituloEs?: string;
   tituloLatino?: string;
   tituloEn?: string;
+  tituloJa?: string;
   duracion: number;
   especial: boolean;
   pendiente: boolean;

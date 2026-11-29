@@ -48,6 +48,46 @@ export function LegalPage() {
             la aplicación no verifica independientemente que una lista de Master
             Set sea completa.
           </p>
+          <p className="mt-2">
+            Los títulos de episodios se contrastaron con el{" "}
+            <a
+              href="https://es.wikipedia.org/wiki/Anexo:Episodios_de_Pok%C3%A9mon"
+              target="_blank"
+              rel="noreferrer"
+              className="text-rose-600 underline dark:text-rose-400"
+            >
+              anexo de episodios de Wikipedia en español
+            </a>{" "}
+            y las listas en inglés de las temporadas{" "}
+            <a
+              href="https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_episodes_(seasons_1%E2%80%939)"
+              target="_blank"
+              rel="noreferrer"
+              className="text-rose-600 underline dark:text-rose-400"
+            >
+              1–9
+            </a>
+            ,{" "}
+            <a
+              href="https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_episodes_(seasons_10%E2%80%9319)"
+              target="_blank"
+              rel="noreferrer"
+              className="text-rose-600 underline dark:text-rose-400"
+            >
+              10–19
+            </a>{" "}
+            y{" "}
+            <a
+              href="https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_episodes_(seasons_20%E2%80%93present)"
+              target="_blank"
+              rel="noreferrer"
+              className="text-rose-600 underline dark:text-rose-400"
+            >
+              20 en adelante
+            </a>
+            . Cuando no hay una versión española verificable, se muestra otro
+            título disponible y se indica que falta confirmar la localización.
+          </p>
         </section>
         <section>
           <h2 className="font-black text-slate-950 dark:text-white">

@@ -235,9 +235,10 @@ export function TemporadaPage() {
                 Episodio {episode.numeroTemporada} · {episode.duracion} min
               </p>
               <h2 className="mt-1 font-black">{localized.title}</h2>
-              {(episode.pendiente || localized.pending) && (
-                <p className="mt-1 text-xs text-amber-700">
-                  dato pendiente de revisar
+              {localized.pending && (
+                <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
+                  No hay un título verificado para este idioma; se muestra una
+                  versión disponible.
                 </p>
               )}
               <div className="mt-3 flex flex-wrap items-center gap-3">
