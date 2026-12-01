@@ -83,7 +83,7 @@ export function ApoyaPage() {
             />
             <span>
               <span className="block text-lg">Lo que quieras</span>
-              <span class="block text-xs font-bold opacity-70">Elegir cantidad en PayPal</span>
+              <span className="block text-xs font-bold opacity-70">Elegir cantidad en PayPal</span>
             </span>
           </a>
 
