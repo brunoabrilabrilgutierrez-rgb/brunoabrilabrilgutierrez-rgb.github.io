@@ -4,10 +4,12 @@ export const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_donations&b
 )}&currency_code=EUR&item_name=${encodeURIComponent("Apoyo a ChronoTrack")}`;
 export const supportUrl = paypalUrl;
 
+const paypalOneEuroUrl = "https://www.paypal.com/ncp/payment/YCAQPDHEUR3RQ";
 const paypalFiveEuroUrl = "https://www.paypal.com/ncp/payment/29V8FS479AN4C";
 const paypalTenEuroUrl = "https://www.paypal.com/ncp/payment/PJEUXD54R42UG";
 
 export function paypalAmountUrl(amount: number) {
+  if (amount === 1) return paypalOneEuroUrl;
   if (amount === 5) return paypalFiveEuroUrl;
   if (amount === 10) return paypalTenEuroUrl;
 
