@@ -5,7 +5,12 @@ import {
   supportUrl,
 } from "../config/support";
 
-const fixedAmounts = [1, 3, 5, 10];
+const fixedAmounts = [
+  { amount: 1, pokeball: "bg-rose-500", ring: "border-rose-300" },
+  { amount: 3, pokeball: "bg-emerald-500", ring: "border-emerald-300" },
+  { amount: 5, pokeball: "bg-violet-500", ring: "border-violet-300" },
+  { amount: 10, pokeball: "bg-sky-400", ring: "border-sky-300" },
+];
 
 export function ApoyaPage() {
   return (
@@ -25,7 +30,7 @@ export function ApoyaPage() {
         <div className="mt-7">
           <h2 className="font-black">Elige cuánto quieres aportar</h2>
           <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {fixedAmounts.map((amount) => {
+            {fixedAmounts.map(({ amount, pokeball, ring }) => {
               const paymentUrl = paypalAmountUrl(amount);
               const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(paymentUrl)}`;
 
@@ -45,10 +50,22 @@ export function ApoyaPage() {
                     className="mx-auto aspect-square w-full max-w-40 rounded-xl bg-white p-2"
                   />
                   <span
-                    aria-hidden="true"
-                    className="absolute right-2 top-2 z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-slate-950 text-sm font-black text-white shadow-md"
+                    aria-label={`${amount} euros`}
+                    className={`absolute right-2 top-2 z-10 h-12 w-12 overflow-hidden rounded-full border-2 ${ring} bg-white shadow-md`}
                   >
-                    {amount}€
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-0 top-0 h-1/2 ${pokeball}`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 right-0 top-1/2 h-1 border-y border-slate-950"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-slate-950 bg-white"
+                    />
+                    <span className="sr-only">{amount} euros</span>
                   </span>
                   <span className="mt-3 block text-lg">{amount} €</span>
                   <span className="mt-1 block text-xs font-bold text-slate-500">
