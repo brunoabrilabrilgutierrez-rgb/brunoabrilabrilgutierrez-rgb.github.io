@@ -1,7 +1,12 @@
 import { useState } from "react";
-import { paypalAmountUrl, supportEmail, supportUrl } from "../config/support";
+import {
+  paypalAmountUrl,
+  paypalFlexibleUrl,
+  supportEmail,
+  supportUrl,
+} from "../config/support";
 
-const fixedAmounts = [1, 3, 4, 5, 10];
+const fixedAmounts = [1, 3, 5, 10];
 
 export function ApoyaPage() {
   const [customAmount, setCustomAmount] = useState("");
@@ -29,7 +34,7 @@ export function ApoyaPage() {
       ) : (
         <div className="mt-7">
           <h2 className="font-black">Elige cuánto quieres aportar</h2>
-          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {fixedAmounts.map((amount) => {
               const paymentUrl = paypalAmountUrl(amount);
               const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(paymentUrl)}`;
@@ -63,6 +68,24 @@ export function ApoyaPage() {
               );
             })}
           </div>
+
+          <a
+            href={paypalFlexibleUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-5 flex min-h-20 items-center justify-center gap-4 rounded-2xl border border-rose-300 bg-rose-50 px-5 font-black text-rose-700 transition hover:border-rose-500 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-300"
+          >
+            <img
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(paypalFlexibleUrl)}`}
+              alt="Código QR para elegir libremente la cantidad en PayPal"
+              loading="lazy"
+              className="h-16 w-16 rounded-lg bg-white p-1"
+            />
+            <span>
+              <span className="block text-lg">Lo que quieras</span>
+              <span class="block text-xs font-bold opacity-70">Elegir cantidad en PayPal</span>
+            </span>
+          </a>
 
           <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <label

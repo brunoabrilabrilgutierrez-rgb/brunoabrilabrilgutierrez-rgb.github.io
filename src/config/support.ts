@@ -7,10 +7,11 @@ export const supportUrl = paypalUrl;
 const paypalUrls: Record<number, string> = {
   1: "https://www.paypal.com/ncp/payment/YCAQPDHEUR3RQ",
   3: "https://www.paypal.com/ncp/payment/GAH27XE3R6GQE",
-  4: "https://www.paypal.com/ncp/payment/DHBY3YJP9JXJ2",
   5: "https://www.paypal.com/ncp/payment/29V8FS479AN4C",
   10: "https://www.paypal.com/ncp/payment/PJEUXD54R42UG",
 };
+
+export const paypalFlexibleUrl = "https://www.paypal.com/ncp/payment/BEVU3FJPQW6LW";
 
 export function paypalAmountUrl(amount: number) {
   if (paypalUrls[amount]) return paypalUrls[amount];
