@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { paypalAmountUrl, supportEmail, supportUrl } from "../config/support";
 
-const fixedAmounts = [1, 3, 5, 10];
+const fixedAmounts = [1, 3, 4, 5, 10];
 
 export function ApoyaPage() {
   const [customAmount, setCustomAmount] = useState("");
@@ -29,25 +29,31 @@ export function ApoyaPage() {
       ) : (
         <div className="mt-7">
           <h2 className="font-black">Elige cuánto quieres aportar</h2>
-          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
             {fixedAmounts.map((amount) => {
-              const paypalUrl = paypalAmountUrl(amount);
-              const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(paypalUrl)}`;
+              const paymentUrl = paypalAmountUrl(amount);
+              const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(paymentUrl)}`;
 
               return (
                 <a
                   key={amount}
-                  href={paypalUrl}
+                  href={paymentUrl}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Apoyar con ${amount} euros mediante PayPal`}
-                  className="overflow-hidden rounded-2xl border border-slate-300 bg-white p-3 font-black shadow-sm transition hover:-translate-y-1 hover:border-rose-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900"
+                  className="relative overflow-hidden rounded-2xl border border-slate-300 bg-white p-3 font-black shadow-sm transition hover:-translate-y-1 hover:border-rose-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-2 top-2 z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-slate-950 text-sm font-black text-white shadow-md"
+                  >
+                    {amount}€
+                  </span>
                   <img
                     src={qrUrl}
-                    alt={`Código QR para apoyar con ${amount} euros`}
+                    alt={`Código QR para pagar ${amount} euros con PayPal`}
                     loading="lazy"
-                    className="mx-auto aspect-square w-full max-w-36 rounded-xl bg-white p-2"
+                    className="mx-auto aspect-square w-full max-w-40 rounded-xl bg-white p-2"
                   />
                   <span className="mt-3 block text-lg">{amount} €</span>
                   <span className="mt-1 block text-xs font-bold text-slate-500">
