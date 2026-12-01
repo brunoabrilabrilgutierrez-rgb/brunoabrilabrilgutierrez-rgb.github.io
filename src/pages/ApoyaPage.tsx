@@ -43,18 +43,18 @@ export function ApoyaPage() {
                   aria-label={`Apoyar con ${amount} euros mediante PayPal`}
                   className="relative overflow-hidden rounded-2xl border border-slate-300 bg-white p-3 font-black shadow-sm transition hover:-translate-y-1 hover:border-rose-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-2 top-2 z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-slate-950 text-sm font-black text-white shadow-md"
-                  >
-                    {amount}€
-                  </span>
                   <img
                     src={qrUrl}
                     alt={`Código QR para pagar ${amount} euros con PayPal`}
                     loading="lazy"
                     className="mx-auto aspect-square w-full max-w-40 rounded-xl bg-white p-2"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-2 top-2 z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-slate-950 text-sm font-black text-white shadow-md"
+                  >
+                    {amount}€
+                  </span>
                   <span className="mt-3 block text-lg">{amount} €</span>
                   <span className="mt-1 block text-xs font-bold text-slate-500">
                     Pagar con PayPal
