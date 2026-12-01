@@ -29,19 +29,33 @@ export function ApoyaPage() {
       ) : (
         <div className="mt-7">
           <h2 className="font-black">Elige cuánto quieres aportar</h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {fixedAmounts.map((amount) => (
-              <a
-                key={amount}
-                href={paypalAmountUrl(amount)}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Apoyar con ${amount} euros`}
-                className="flex min-h-14 items-center justify-center rounded-2xl border border-slate-300 font-black transition hover:border-rose-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:hover:bg-rose-950"
-              >
-                {amount} €
-              </a>
-            ))}
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {fixedAmounts.map((amount) => {
+              const paypalUrl = paypalAmountUrl(amount);
+              const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(paypalUrl)}`;
+
+              return (
+                <a
+                  key={amount}
+                  href={paypalUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Apoyar con ${amount} euros mediante PayPal`}
+                  className="overflow-hidden rounded-2xl border border-slate-300 bg-white p-3 font-black shadow-sm transition hover:-translate-y-1 hover:border-rose-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900"
+                >
+                  <img
+                    src={qrUrl}
+                    alt={`Código QR para apoyar con ${amount} euros`}
+                    loading="lazy"
+                    className="mx-auto aspect-square w-full max-w-36 rounded-xl bg-white p-2"
+                  />
+                  <span className="mt-3 block text-lg">{amount} €</span>
+                  <span className="mt-1 block text-xs font-bold text-slate-500">
+                    Pagar con PayPal
+                  </span>
+                </a>
+              );
+            })}
           </div>
 
           <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
