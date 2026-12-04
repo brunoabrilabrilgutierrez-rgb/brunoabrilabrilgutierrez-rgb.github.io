@@ -16,6 +16,7 @@ import {
   getEditionEpisodes,
   getVisibleEpisodeCount,
 } from "../lib/episodeEdition";
+import { DisponibilidadTemporada } from "../components/DisponibilidadTemporada";
 
 type Filter = "todos" | "vistos" | "pendientes";
 
@@ -115,6 +116,12 @@ export function TemporadaPage() {
       {season.pendiente && (
         <p className="mt-2 text-sm text-amber-700">dato pendiente de revisar</p>
       )}
+
+      <DisponibilidadTemporada
+        temporadaId={season.id}
+        nombreTemporada={season.nombre}
+        numeroTemporada={season.numero}
+      />
 
       <div className="mt-5 flex flex-wrap gap-2">
         {(["todos", "pendientes", "vistos"] as Filter[]).map((item) => (

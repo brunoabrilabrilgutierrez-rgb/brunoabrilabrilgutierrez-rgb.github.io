@@ -83,7 +83,7 @@ export function ApoyaPage() {
 
       <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <h2 className="font-black">Contacto directo</h2>
-        <p class="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-500">
           Escríbeme sugerencias, errores o propuestas de colaboración.
         </p>
         <a
