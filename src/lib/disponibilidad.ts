@@ -14,6 +14,9 @@ export interface PlataformaDisponibilidad {
   idiomas: string;
   enlaceOficial: string;
   estado: EstadoDisponibilidad;
+  detalle?: string;
+  fuenteVerificacion?: string;
+  fechaVerificacion?: string;
 }
 
 export interface DisponibilidadTemporada {
@@ -25,6 +28,10 @@ export interface DisponibilidadTemporada {
   fechaFinalizacion: string;
   estadoEmision: EstadoDisponibilidad;
   fuenteOficial: string;
+  arcoOriginal?: string;
+  periodoArcoOriginal?: string;
+  fuentePeriodoOriginal?: string;
+  notaEmisionOriginal?: string;
   plataformas: PlataformaDisponibilidad[];
 }
 
@@ -55,14 +62,15 @@ export function disponibilidadVacia(): DisponibilidadTemporada {
 export function leerDisponibilidad(
   storageValue: string | null,
   temporadaId: string,
+  initialValue = disponibilidadVacia(),
 ): DisponibilidadTemporada {
-  if (!storageValue) return disponibilidadVacia();
+  if (!storageValue) return initialValue;
   const parsed: unknown = JSON.parse(storageValue);
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new Error("Los datos guardados de disponibilidad no son válidos.");
   }
   const entry = (parsed as Record<string, unknown>)[temporadaId];
-  if (entry === undefined) return disponibilidadVacia();
+  if (entry === undefined) return initialValue;
   if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
     throw new Error(
       "La disponibilidad guardada para esta temporada no es válida.",
@@ -77,6 +85,14 @@ export function leerDisponibilidad(
     typeof value.canalEstreno !== "string" ||
     typeof value.fechaFinalizacion !== "string" ||
     typeof value.fuenteOficial !== "string" ||
+    (value.arcoOriginal !== undefined &&
+      typeof value.arcoOriginal !== "string") ||
+    (value.periodoArcoOriginal !== undefined &&
+      typeof value.periodoArcoOriginal !== "string") ||
+    (value.fuentePeriodoOriginal !== undefined &&
+      typeof value.fuentePeriodoOriginal !== "string") ||
+    (value.notaEmisionOriginal !== undefined &&
+      typeof value.notaEmisionOriginal !== "string") ||
     !ESTADOS_DISPONIBILIDAD.includes(
       value.estadoEmision as EstadoDisponibilidad,
     ) ||
@@ -166,6 +182,12 @@ function esPlataformaValida(value: unknown): value is PlataformaDisponibilidad {
     typeof plataforma.codigoPais === "string" &&
     typeof plataforma.idiomas === "string" &&
     typeof plataforma.enlaceOficial === "string" &&
+    (plataforma.detalle === undefined ||
+      typeof plataforma.detalle === "string") &&
+    (plataforma.fuenteVerificacion === undefined ||
+      typeof plataforma.fuenteVerificacion === "string") &&
+    (plataforma.fechaVerificacion === undefined ||
+      typeof plataforma.fechaVerificacion === "string") &&
     ESTADOS_DISPONIBILIDAD.includes(plataforma.estado as EstadoDisponibilidad)
   );
 }

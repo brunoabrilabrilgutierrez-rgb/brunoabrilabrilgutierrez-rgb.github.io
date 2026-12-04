@@ -12,6 +12,7 @@ import {
   type EstadoDisponibilidad,
   type PlataformaDisponibilidad,
 } from "../lib/disponibilidad";
+import { disponibilidadInicialPorTemporada } from "../data/disponibilidad";
 
 interface Props {
   temporadaId: string;
@@ -54,6 +55,8 @@ export function DisponibilidadTemporada({
         data: leerDisponibilidad(
           window.localStorage.getItem(STORAGE_KEY_DISPONIBILIDAD),
           temporadaId,
+          disponibilidadInicialPorTemporada[temporadaId] ??
+            disponibilidadVacia(),
         ),
         error: "",
       };
@@ -193,15 +196,40 @@ export function DisponibilidadTemporada({
               : "País y canal sin confirmar"}
           </p>
           <p className="mt-2 text-sm text-slate-500">
-            Estreno:{" "}
+            {data.periodoArcoOriginal
+              ? `Periodo del arco original: ${data.periodoArcoOriginal}`
+              : "Periodo del arco original: Sin confirmar"}
+            <br />
+            Estreno exacto:{" "}
             {hasVerifiedOriginalData
               ? formatDate(data.fechaEstreno)
               : "Sin confirmar"}{" "}
-            · Finalización:{" "}
+            · Finalización exacta:{" "}
             {hasVerifiedOriginalData
               ? formatDate(data.fechaFinalizacion)
               : "Sin confirmar"}
           </p>
+          {data.arcoOriginal && (
+            <p className="mt-2 text-sm font-semibold">
+              Arco original: {data.arcoOriginal}
+            </p>
+          )}
+          {data.notaEmisionOriginal && (
+            <p className="mt-2 text-xs leading-relaxed text-slate-500">
+              {data.notaEmisionOriginal}
+            </p>
+          )}
+          {data.fuentePeriodoOriginal &&
+            esEnlaceHttps(data.fuentePeriodoOriginal) && (
+              <a
+                href={data.fuentePeriodoOriginal}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 block text-xs font-bold text-rose-700 underline dark:text-rose-300"
+              >
+                Consultar periodos en el archivo oficial
+              </a>
+            )}
           <StatusBadge
             status={
               hasVerifiedOriginalData
@@ -216,7 +244,7 @@ export function DisponibilidadTemporada({
               rel="noreferrer"
               className="mt-3 block text-sm font-bold text-rose-700 underline dark:text-rose-300"
             >
-              Fuente oficial
+              Fuente oficial japonesa
             </a>
           )}
           {originalPlatforms.length > 0 && hasVerifiedOriginalData && (
@@ -345,6 +373,43 @@ export function DisponibilidadTemporada({
                 className={inputClass}
               />
             </Field>
+            <Field label="Arco de emisión japonesa (opcional)">
+              <input
+                value={draft.arcoOriginal ?? ""}
+                onChange={(e) => updateDraft("arcoOriginal", e.target.value)}
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Periodo del arco original (opcional)">
+              <input
+                value={draft.periodoArcoOriginal ?? ""}
+                onChange={(e) =>
+                  updateDraft("periodoArcoOriginal", e.target.value)
+                }
+                placeholder="Ej. 1997–1999"
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Fuente del periodo original (opcional)">
+              <input
+                type="url"
+                value={draft.fuentePeriodoOriginal ?? ""}
+                onChange={(e) =>
+                  updateDraft("fuentePeriodoOriginal", e.target.value)
+                }
+                placeholder="https://"
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Aclaración sobre la emisión original (opcional)">
+              <input
+                value={draft.notaEmisionOriginal ?? ""}
+                onChange={(e) =>
+                  updateDraft("notaEmisionOriginal", e.target.value)
+                }
+                className={inputClass}
+              />
+            </Field>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -451,6 +516,44 @@ export function DisponibilidadTemporada({
                         <option key={status}>{status}</option>
                       ))}
                     </select>
+                  </Field>
+                  <Field label="Detalle o cobertura comprobada (opcional)">
+                    <input
+                      value={platform.detalle ?? ""}
+                      onChange={(e) =>
+                        updatePlatform(platform.id, "detalle", e.target.value)
+                      }
+                      className={inputClass}
+                    />
+                  </Field>
+                  <Field label="Fuente de verificación (opcional)">
+                    <input
+                      type="url"
+                      value={platform.fuenteVerificacion ?? ""}
+                      onChange={(e) =>
+                        updatePlatform(
+                          platform.id,
+                          "fuenteVerificacion",
+                          e.target.value,
+                        )
+                      }
+                      placeholder="https://"
+                      className={inputClass}
+                    />
+                  </Field>
+                  <Field label="Fecha de verificación (opcional)">
+                    <input
+                      type="date"
+                      value={platform.fechaVerificacion ?? ""}
+                      onChange={(e) =>
+                        updatePlatform(
+                          platform.id,
+                          "fechaVerificacion",
+                          e.target.value,
+                        )
+                      }
+                      className={inputClass}
+                    />
                   </Field>
                 </div>
                 <button
@@ -565,18 +668,40 @@ function PlatformList({
             <p className="truncate text-xs text-slate-500">
               {platform.pais} · {platform.idiomas || "Idiomas sin confirmar"}
             </p>
+            {platform.detalle && (
+              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                {platform.detalle}
+              </p>
+            )}
             <StatusBadge status={platform.estado} />
+            {platform.fechaVerificacion && (
+              <p className="mt-1 text-[11px] text-slate-500">
+                Revisado: {formatDate(platform.fechaVerificacion)}
+              </p>
+            )}
           </div>
-          {platform.enlaceOficial && (
-            <a
-              href={platform.enlaceOficial}
-              target="_blank"
-              rel="noreferrer"
-              className="shrink-0 text-xs font-bold text-rose-700 underline dark:text-rose-300"
-            >
-              Ver
-            </a>
-          )}
+          <div className="flex shrink-0 flex-col items-end gap-1">
+            {platform.enlaceOficial && (
+              <a
+                href={platform.enlaceOficial}
+                target="_blank"
+                rel="noreferrer"
+                className="shrink-0 text-xs font-bold text-rose-700 underline dark:text-rose-300"
+              >
+                Abrir plataforma
+              </a>
+            )}
+            {platform.fuenteVerificacion && (
+              <a
+                href={platform.fuenteVerificacion}
+                target="_blank"
+                rel="noreferrer"
+                className="text-xs font-bold text-slate-500 underline"
+              >
+                Verificar
+              </a>
+            )}
+          </div>
         </li>
       ))}
     </ul>
